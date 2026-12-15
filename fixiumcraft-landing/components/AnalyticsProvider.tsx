@@ -17,7 +17,8 @@ import { trackEvent } from "./analytics";
 //     links are covered automatically.
 // Quote-form submissions are tracked in QuoteForm (LandingPage.jsx).
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+// Fixium Craft GA4 web stream (www.fixiumcraft.com); env var overrides it.
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-PQ1SXCVRRE";
 
 function placementOf(el: Element): string {
   if (el.closest('nav[aria-label="Quick contact actions"]')) return "sticky_bar";

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 // should only change when the policy text actually changes, not on every
 // page load (see the same reasoning on business.hours/copyright, which
 // intentionally *do* auto-update, elsewhere in this project).
-const LAST_UPDATED = "November 18, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -123,8 +123,18 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection heading="Cookies & Tracking">
         <p>
-          The Site does not use advertising cookies, third-party trackers,
-          or analytics pixels. Our hosting provider may collect standard,
+          The Site uses Google Analytics to understand how visitors find and
+          use it — for example, which pages are viewed, what device and
+          browser are used, roughly where visits come from, and when someone
+          taps our phone, text, or quote-request buttons. Google Analytics
+          uses cookies and similar technologies to collect this data, which
+          Google processes under its own privacy policy
+          (policies.google.com/privacy). It does not receive the names, phone
+          numbers, or addresses you type into our forms. You can opt out with
+          Google&rsquo;s browser add-on (tools.google.com/dlpage/gaoptout) or
+          by blocking cookies in your browser. We also use Vercel Web
+          Analytics, which counts page views without cookies. The Site does
+          not use advertising cookies. Our hosting provider may collect standard,
           anonymized server logs (such as request timestamps and IP
           addresses) for security and performance purposes; we do not use
           these logs to identify individual visitors.
