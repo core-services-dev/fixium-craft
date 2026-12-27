@@ -16,19 +16,20 @@ import { AREAS } from "@/components/areasData";
 // to ignore a lastmod that changes on every build. Update SITE_UPDATED only
 // when site copy actually changes; guides use their own `updated` date.
 const SITE_UPDATED = new Date("2026-11-21");
+const ASSEMBLY_UPDATED = new Date("2026-12-27");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = seo.canonicalUrl.replace(/\/$/, "");
   const now = SITE_UPDATED;
 
   return [
-    { url: `${base}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/`, lastModified: ASSEMBLY_UPDATED, changeFrequency: "daily", priority: 1.0 },
 
     // Services hub + one entry per service landing page.
-    { url: `${base}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/services`, lastModified: ASSEMBLY_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     ...servicePillars.map((page) => ({
       url: `${base}/services/${page.slug}`,
-      lastModified: now,
+      lastModified: ["furniture-assembly", "ikea-assembly"].includes(page.slug) ? ASSEMBLY_UPDATED : now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
       images: [`${base}${page.image}`],
@@ -46,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Neighborhood pages: listed only once marked ready in areasData.ts.
     ...AREAS.filter((a) => a.ready).map((a) => ({
       url: `${base}/areas/${a.slug}`,
-      lastModified: now,
+      lastModified: a.service === "furniture-assembly" ? ASSEMBLY_UPDATED : now,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
