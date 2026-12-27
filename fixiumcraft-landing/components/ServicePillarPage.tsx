@@ -231,6 +231,12 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
             <h2 className="text-xl font-bold sm:text-2xl">
               {page.includedHeading || "What's Included"}
             </h2>
+            {slug === "furniture-assembly" && (
+              <p className="mt-3 text-base text-slate-600">Have an IKEA order? <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">See IKEA-specific assembly, PAX preparation and quotes.</Link></p>
+            )}
+            {slug === "ikea-assembly" && (
+              <p className="mt-3 text-base text-slate-600">Planning a wardrobe? <Link href="/guides/ikea-pax-wardrobe-assembly-tips" className="font-semibold text-blue-800 underline">Read our PAX assembly preparation guide.</Link> For other brands or office furniture, see our <Link href="/services/furniture-assembly" className="font-semibold text-blue-800 underline">general furniture assembly service.</Link></p>
+            )}
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {page.taskGroups.map((group) => (
                 <div key={group.heading} className="surface-card p-5">

@@ -31,11 +31,11 @@ export const AREAS: Area[] = [
       {
         heading: "Furniture jobs in a neighborhood of houses and rentals",
         paragraphs: [
-          "Squirrel Hill is a large residential neighborhood in Pittsburgh's East End, and much of it was built out by the 1930s, including rows of brick houses on the cross streets off Murray Avenue and houses built along the old trolley lines. Alongside owners, the area around Forbes and Murray has a sizeable renter population, so we see two kinds of work: families furnishing a whole house room by room, and renters setting up a new apartment after a lease change.",
+          "Squirrel Hill has a mix of houses and apartment buildings around the Forbes and Murray Avenue business district. Whether you are furnishing a family home room by room or setting up a rental, we can plan the visit around your delivery and the layout of your rooms.",
           "What that means for the job:",
         ],
         bullets: [
-          "Older houses: measure first. If you are buying a tall wardrobe or a large bed frame for an older home, measure the doorways, stairs and the ceiling height of the room before the boxes arrive. A PAX frame is built lying down and then stood up, so you need the room height to clear it.",
+          "Older houses: measure first. If you are buying a tall wardrobe or a large bed frame for an older home, measure the doorways, stairs and the ceiling height of the room before the boxes arrive. Check the manual for the exact PAX frame and assembly method; ceiling clearance and any anchoring requirements vary with the product.",
           "Apartments and shared buildings: tell us about access. If your building has a buzzer, an entry code, or a limited loading area, mention it when you book. We will plan the visit around it.",
           "Moving season: many renters in the neighborhood move at the same times of year. If you have a hard date, book ahead.",
         ],
@@ -43,7 +43,7 @@ export const AREAS: Area[] = [
       {
         heading: "Where we work",
         paragraphs: [
-          "We assemble furniture throughout Squirrel Hill, including the streets around the Forbes and Murray Avenue shopping district, and in nearby East End neighborhoods. Tell us your address when you request a quote and we will confirm we can reach you.",
+          "We serve Squirrel Hill North and South, including homes near Forbes and Murray. For a multi-room job, send a list sorted by room and tell us whether deliveries are already upstairs. This helps us quote the assembly rather than discovering extra carrying or clearance needs on arrival.",
         ],
       },
       {
@@ -63,7 +63,7 @@ export const AREAS: Area[] = [
         bullets: [
           "Unpacking, checking parts against the manual, and building each piece square and level",
           "Moving the finished piece into place in the room you choose",
-          "Anchoring tall furniture to the wall if you want it. We check the wall type first and tell you what we recommend",
+          "Checking wall type and anchoring requirements for tall furniture; confirm any building or landlord restrictions before the visit",
           "A final check that doors and drawers open and close smoothly",
           "A tidy workspace when we finish",
         ],
@@ -114,7 +114,7 @@ export const AREAS: Area[] = [
         heading: "Built for how Shadyside homes are laid out",
         paragraphs: [
           "Shadyside is a mix of Victorian mansions and modern apartments and condominiums. That mix means the furniture jobs here vary a lot: a single bed in a one-bedroom unit, a full PAX wardrobe, a home-office desk in a spare room, or several rooms at once after a move.",
-          "Two practical points come up in this neighborhood. Shadyside's compact layout means most houses do not have garages, so deliveries and parking are worth planning. When you book, tell us where we can park, whether there is a building entrance code or buzzer, and whether you have an elevator or stairs to carry boxes up. If your street uses residential permit parking, mention that too so we can plan the visit.",
+          "Two practical points come up in this neighborhood. In Shadyside, plan deliveries and parking in advance, especially if your building uses a shared entrance or residential permit parking. When you book, tell us where we can park, whether there is a building entrance code or buzzer, and whether you have an elevator or stairs to carry boxes up. If your street uses residential permit parking, mention that too so we can plan the visit.",
         ],
       },
       {
@@ -135,7 +135,7 @@ export const AREAS: Area[] = [
         bullets: [
           "Unpacking, checking the parts against the manual, and building the piece square and level",
           "Moving the finished piece into place in the room you choose",
-          "Anchoring tall furniture, such as dressers and bookcases, to the wall when you want it. We check what the wall is made of first and tell you what we recommend",
+          "Assessing the wall type and required anti-tip attachments for dressers and bookcases; confirm any building or landlord restrictions before the visit",
           "A final check that doors and drawers open and close smoothly",
           "A tidy workspace when we finish",
         ],
@@ -169,6 +169,173 @@ export const AREAS: Area[] = [
     guide: { slug: "how-to-anchor-a-dresser-or-bookcase-to-a-wall", label: "How to anchor a dresser or bookcase to a wall" },
     localFacts: [],
     jobs: [],
+  },
+  {
+    "slug": "oakland-furniture-assembly",
+    "name": "Oakland",
+    "ready": true,
+    "service": "furniture-assembly",
+    "metaTitle": "Furniture Assembly in Oakland, Pittsburgh | Fixium Craft",
+    "description": "Furniture assembly for Oakland apartments, student rentals and offices in Pittsburgh. Beds, desks, IKEA storage and office chairs. Upfront quotes from $59.",
+    "h1": "Furniture Assembly in Oakland, Pittsburgh",
+    "intro": "Moving into an apartment near Pitt or Carnegie Mellon, furnishing a rental, or setting up a small office? Fixium Craft assembles flat-pack furniture in Oakland. Share your product list, move-in date and building access details for an upfront quote.",
+    "sections": [
+      {
+        "heading": "Assembly near Oakland's universities and offices",
+        "paragraphs": [
+          "Oakland includes North, Central, West and South Oakland, with university buildings, healthcare facilities, offices and residential streets. We serve homes, apartments and offices by appointment; there is no affiliation with the universities or hospitals.",
+          "For student apartments and shared rentals, choose furniture that will fit the room and leave a work area for assembly. If the elevator or loading area must be reserved, arrange it before the appointment."
+        ]
+      },
+      {
+        "heading": "Student apartments, rentals and office furniture",
+        "bullets": [
+          "Bed frames, desks and desk chairs for study and home-office space",
+          "Dressers, bookcases, small tables and freestanding storage",
+          "IKEA and other flat-pack furniture for furnished rentals",
+          "Office chairs, desks and conference tables, individually or in batches"
+        ]
+      },
+      {
+        "heading": "Plan around move-in and building access",
+        "paragraphs": [
+          "If your items are arriving on different dates, book after the last delivery. Send the item count and product links, plus any elevator reservation, stair access or parking instructions. We will confirm the visit length and price before work.",
+          "General furniture assembly starts at $59. Multiple items and larger installations are quoted separately. Required furniture anchoring is assessed according to the manufacturer instructions and building rules."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you assemble furniture in a student apartment?",
+        "answer": "Yes. Confirm that the boxes are inside the unit, share the building access details, and tell us if the lease restricts wall attachment."
+      },
+      {
+        "question": "Can several roommates share an appointment?",
+        "answer": "Send one combined list with the room for each item. We can quote the complete visit subject to availability."
+      },
+      {
+        "question": "Do you assemble office desks and chairs near Oakland?",
+        "answer": "Yes. Send quantities, product links and delivery timing so we can plan the assembly."
+      }
+    ],
+    "guide": {
+      "slug": "how-to-assemble-flat-pack-furniture",
+      "label": "How to assemble flat-pack furniture"
+    },
+    "localFacts": [],
+    "jobs": []
+  },
+  {
+    "slug": "greenfield-furniture-assembly",
+    "name": "Greenfield",
+    "ready": true,
+    "service": "furniture-assembly",
+    "metaTitle": "Furniture Assembly in Greenfield, Pittsburgh | Fixium Craft",
+    "description": "Local furniture assembly in Greenfield, Pittsburgh. Get help with dressers, beds, desks, shelving and patio furniture. Flat-rate quotes from $59.",
+    "h1": "Furniture Assembly in Greenfield, Pittsburgh",
+    "intro": "Need a new dresser, bed or desk put together in Greenfield? Fixium Craft comes to you for furniture assembly, from a single flat-pack item to several rooms, with an agreed price before work begins.",
+    "sections": [
+      {
+        "heading": "Furniture assembly for Greenfield homes",
+        "paragraphs": [
+          "Greenfield is a residential neighborhood next to Squirrel Hill, Hazelwood and Schenley Park. For homes with steps, tight hallways or rooms on different levels, plan which room the furniture will be built in before we arrive.",
+          "If a large item cannot easily pass through a doorway once assembled, the product instructions and box dimensions help us plan where to open and build it."
+        ]
+      },
+      {
+        "heading": "Popular jobs for homeowners",
+        "bullets": [
+          "Bedroom sets, bed frames, dressers and nightstands",
+          "Desks and storage for home offices",
+          "Bookcases and shelving units",
+          "Dining furniture and outdoor patio sets",
+          "IKEA and other ready-to-assemble furniture"
+        ]
+      },
+      {
+        "heading": "Planning an assembly visit",
+        "paragraphs": [
+          "Send a photo of the packaging or the product link, tell us the destination room, and mention any stairs or difficult parking. If the furniture needs wall attachment, identify the wall material if you know it and share any owner restrictions.",
+          "Furniture assembly begins at $59 for straightforward jobs; the final flat-rate quote depends on the pieces, complexity and any separately agreed work."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you assemble furniture in an upstairs room?",
+        "answer": "Yes. Tell us about stair and doorway widths and whether the boxes are already in the room. We will confirm any carrying or access requirements in the quote."
+      },
+      {
+        "question": "Do you assemble patio furniture?",
+        "answer": "Yes. Send the product link and indicate whether the pieces will be built outdoors or in another suitable workspace."
+      },
+      {
+        "question": "Can you help with IKEA furniture in Greenfield?",
+        "answer": "Yes. Share the article numbers or product links so we can review the specific assembly and attachment instructions."
+      }
+    ],
+    "guide": {
+      "slug": "how-to-assemble-flat-pack-furniture",
+      "label": "Preparing for flat-pack furniture assembly"
+    },
+    "localFacts": [],
+    "jobs": []
+  },
+  {
+    "slug": "point-breeze-furniture-assembly",
+    "name": "Point Breeze",
+    "ready": true,
+    "service": "furniture-assembly",
+    "metaTitle": "Furniture Assembly in Point Breeze, Pittsburgh | Fixium Craft",
+    "description": "Furniture assembly in Point Breeze, Pittsburgh for houses and apartments. IKEA wardrobes, dressers, dining sets and storage. Get an upfront quote from $59.",
+    "h1": "Furniture Assembly in Point Breeze, Pittsburgh",
+    "intro": "Setting up a bedroom, dining room or home office in Point Breeze? Fixium Craft assembles flat-pack furniture and helps you plan the job around room dimensions, the wall type and your delivery schedule.",
+    "sections": [
+      {
+        "heading": "Assembly for Point Breeze's houses and apartments",
+        "paragraphs": [
+          "Point Breeze is an East End neighborhood near Mellon Park and Frick Park with older houses, rowhouses and apartments. Large cabinets, wardrobes and bookcases can be sensitive to uneven floors, baseboards and room clearance.",
+          "Before booking a tall cabinet or wardrobe, measure the ceiling height and width of the intended space, including trim. Tell us about the wall surface, since required attachment hardware varies by wall and product."
+        ]
+      },
+      {
+        "heading": "Furniture we can help build",
+        "bullets": [
+          "Wardrobes and freestanding closet storage",
+          "Bookcases, dressers and bedroom furniture",
+          "Dining tables, chairs and kitchen carts",
+          "Desks, office chairs and storage systems",
+          "IKEA, Wayfair and other boxed furniture"
+        ]
+      },
+      {
+        "heading": "A quote tailored to your pieces",
+        "paragraphs": [
+          "For a multi-piece order, send the product links and the planned room layout. We check the listed components, agree on the scope and confirm any wall attachment requirements before starting. Furniture assembly starts at $59; larger wardrobes and multiple items are quoted separately.",
+          "When the work is complete, we check alignment and moving parts, and tidy the assembly area. Furniture that requires anti-tip anchoring should not be used until it is safely secured."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you assemble a tall wardrobe in an older house?",
+        "answer": "Send the specific wardrobe model and room measurements, including ceiling height, and note trim or unusual wall surfaces. We will review clearance and attachment requirements."
+      },
+      {
+        "question": "Can I request assembly for several different brands?",
+        "answer": "Yes. Send product links or manuals for all pieces; each will be reviewed as part of one quote."
+      },
+      {
+        "question": "Can you anchor a bookcase or dresser?",
+        "answer": "We assess the product instructions and wall type before fitting appropriate anti-tip hardware. Confirm permission if you rent."
+      }
+    ],
+    "guide": {
+      "slug": "how-to-anchor-a-dresser-or-bookcase-to-a-wall",
+      "label": "Furniture anchoring guide"
+    },
+    "localFacts": [],
+    "jobs": []
   },
   { slug: "south-side", name: "South Side", ready: false, localFacts: [], jobs: [] },
 ];

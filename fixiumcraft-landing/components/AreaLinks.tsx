@@ -4,7 +4,7 @@ import { readyAreasFor } from "./areasData";
 // AreaLinks.tsx — "Areas we serve" links on a service page. Renders nothing until at least one
 // neighborhood page for this service is marked ready in areasData.ts.
 export default function AreaLinks({ serviceSlug }: { serviceSlug: string }) {
-  const areas = readyAreasFor(serviceSlug);
+  const areas = readyAreasFor(serviceSlug === "ikea-assembly" ? "furniture-assembly" : serviceSlug);
   if (!areas.length) return null;
   return (
     <section aria-labelledby="area-links-heading">

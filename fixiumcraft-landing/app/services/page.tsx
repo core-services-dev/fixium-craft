@@ -96,7 +96,7 @@ export default function ServicesHubPage() {
             Home Services in Pittsburgh, PA
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Furniture assembly, TV wall mounting and handyman repairs, all from one local team.
+            Furniture and IKEA assembly, handyman repairs and other home services, all from one local service.
             Scheduled smart lock installation is also available. Every quote is flat-rate and sent before we
             start.
           </p>
