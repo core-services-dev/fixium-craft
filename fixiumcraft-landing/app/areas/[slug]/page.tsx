@@ -55,7 +55,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const url = `${base}/areas/${a.slug}`;
   const nearby = AREAS.filter((item) => item.ready && item.service === a.service && item.slug !== a.slug);
   const assembly = a.service === "furniture-assembly";
-  const photo = a.slug === "greenfield-furniture-assembly" ? { src: "/images/work/furniture-patio-set.jpg", alt: "Assembled outdoor patio furniture set", label: "Outdoor patio set assembly" } : a.slug === "point-breeze-furniture-assembly" || a.slug === "squirrel-hill-furniture-assembly" ? { src: "/images/work/furniture-dresser.jpg", alt: "Assembled six-drawer dresser", label: "Six-drawer dresser assembly" } : { src: "/images/work/furniture-desk.jpg", alt: "Assembled desk with drawers and shelves", label: "Desk and storage assembly" };
+  const photo = a.photo ?? { src: "/images/work/furniture-desk.jpg", alt: "Assembled desk with drawers and shelves", label: "Desk and storage assembly" };
   const jsonLd: object[] = [
     {
       "@context": "https://schema.org",
@@ -160,8 +160,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
 
         {assembly && (
           <section className="mt-10 rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-xl font-bold text-slate-900">IKEA and other furniture brands</h2>
-            <p className="mt-2 text-slate-700">Have a PAX wardrobe or an IKEA order? See our <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">IKEA furniture assembly service</Link> for model-specific preparation and pricing details.</p>
+            <h2 className="text-xl font-bold text-slate-900">Looking for something specific?</h2>
+            <p className="mt-2 text-slate-700">See <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">IKEA furniture</Link>, <Link href="/services/ikea-pax-assembly" className="font-semibold text-blue-800 underline">PAX wardrobes</Link>, <Link href="/services/office-furniture-assembly" className="font-semibold text-blue-800 underline">office furniture</Link> or <Link href="/services/outdoor-furniture-assembly" className="font-semibold text-blue-800 underline">outdoor furniture and grills</Link>.</p>
           </section>
         )}
         {assembly && nearby.length > 0 && (
