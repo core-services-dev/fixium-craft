@@ -236,13 +236,13 @@ export const painPoints = {
       id: "manuals",
       problem: "Confusing manuals & missing parts",
       solution:
-        "Our techs assemble hundreds of IKEA and flat-pack pieces a year — they know the shortcuts and spot missing hardware before it becomes your problem.",
+        "We check the parts against the manual before building, so a missing screw or panel turns up at the start and not halfway through.",
     },
     {
       id: "time",
       problem: "Hours stuck sorting hardware and reading instructions",
       solution:
-        "Most assemblies and mounts are done in under 2 hours. Book a window, we show up, you go live your life.",
+        "Send the list, pick a time and leave the instructions to us. You get a time estimate with the quote.",
     },
     {
       id: "quality",
@@ -975,7 +975,7 @@ export const googleReviews = {
   // (Get more reviews -> share link, looks like https://g.page/r/.../review)
   // so customers go straight to the review box.
   reviewUrl:
-    "https://www.google.com/maps/search/?api=1&query=Fixium+Craft+Pittsburgh+PA",
+    "https://g.page/r/CTLwNAK8qJSVEBM/review",
   // Review cards. ONLY paste real reviews here, word for word, with the
   // customer's real name as shown on Google (or first name + last
   // initial): { name: "Jane S.", stars: 5, date: "Aug 2026", text: "..." }.
