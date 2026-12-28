@@ -56,6 +56,7 @@ const MAX_FIELD_LENGTHS = {
   serviceLabel: 250, // joined multi-select labels (e.g. all 6 services) can run long
   preferredContactMethod: 20,
   notes: 1000,
+  preferredTime: 100,
 };
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024; // 4MB — keeps the Resend request body small and fast
 const ALLOWED_PHOTO_TYPES = new Set([
@@ -129,6 +130,7 @@ type ParsedFields = {
   serviceLabel: string;
   preferredContactMethod: string;
   notes: string;
+  preferredTime: string;
   hasPhoto: boolean;
   discountFirstTime: boolean;
   discountMilitaryFirstResponder: boolean;
@@ -172,6 +174,7 @@ function findFieldTooLong(fields: ParsedFields): string | null {
   if (fields.serviceLabel.length > MAX_FIELD_LENGTHS.serviceLabel) return "service";
   if (fields.preferredContactMethod.length > MAX_FIELD_LENGTHS.preferredContactMethod) return "preferred contact method";
   if (fields.notes.length > MAX_FIELD_LENGTHS.notes) return "notes";
+  if (fields.preferredTime.length > MAX_FIELD_LENGTHS.preferredTime) return "best time";
   return null;
 }
 
@@ -188,6 +191,7 @@ function buildTelegramMessage(fields: ParsedFields): string {
   ];
   const discountSummary = describeDiscounts(fields);
   if (discountSummary) lines.push(`🏷️ <b>Discount requested:</b> ${escapeHtml(discountSummary)}`);
+  if (fields.preferredTime) lines.push(`<b>Best time:</b> ${escapeHtml(fields.preferredTime)}`);
   if (fields.notes) lines.push(`<b>Job Description:</b> ${escapeHtml(fields.notes)}`);
   if (fields.hasPhoto) lines.push("📎 Photo attached — check email for the file.");
   return lines.join("\n");
@@ -201,6 +205,7 @@ function buildEmailHtml(fields: ParsedFields): string {
     ...(fields.streetAddress ? [["Street Address", fields.streetAddress]] : []),
     ["Service", fields.serviceLabel || "—"],
     ["Preferred Contact", fields.preferredContactMethod || "—"],
+    ...(fields.preferredTime ? [["Best time", fields.preferredTime]] : []),
     ["SMS consent", fields.smsConsent ? "Yes" : "No"],
   ]
     .map(
@@ -257,10 +262,9 @@ async function notifyTelegram(botToken: string, chatId: string, fields: ParsedFi
       console.error("[Telegram] response was not valid JSON:", err);
       return null;
     });
-    console.log("Telegram API Response:", responseBody);
 
     if (!res.ok || !responseBody?.ok) {
-      console.error("Telegram sendMessage failed:", responseBody);
+      console.error("Telegram sendMessage failed:", responseBody?.error_code, responseBody?.description);
       return false;
     }
     return true;
@@ -402,6 +406,7 @@ export async function POST(request: NextRequest) {
       serviceLabel: readField(formData, "service_needed"),
       preferredContactMethod: readField(formData, "preferred_contact_method"),
       notes: readField(formData, "message"),
+      preferredTime: readField(formData, "preferred_time"),
       hasPhoto: photo !== null,
       discountFirstTime: readField(formData, "discount_first_time") === "true",
       discountMilitaryFirstResponder: readField(formData, "discount_military_first_responder") === "true",
@@ -422,10 +427,6 @@ export async function POST(request: NextRequest) {
     // comment for the trade-off this implies).
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
-    console.log("[Telegram] env check:", {
-      TELEGRAM_BOT_TOKEN: botToken ? `present (${botToken.length} chars)` : "undefined",
-      TELEGRAM_CHAT_ID: chatId ? chatId : "undefined",
-    });
     if (!botToken || !chatId) {
       console.error(
         "Missing Telegram credentials: TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID is undefined in this " +
@@ -447,10 +448,16 @@ export async function POST(request: NextRequest) {
     ]);
 
     if (!telegramOk) {
-      console.error(`Telegram alert failed for quote request from ${name} (${phone}) — see the API response logged above.`);
+      console.error("Telegram alert failed for a quote request — see the error logged above.");
     }
     if (!resendOk) {
-      console.error(`Resend email failed or is unconfigured for quote request from ${name} (${phone}).`);
+      console.error("Resend email failed or is unconfigured for a quote request.");
+    }
+
+    // The lead reached nobody: tell the customer, so they call instead of
+    // waiting for a reply that will never come.
+    if (!telegramOk && !resendOk) {
+      return NextResponse.json({ success: false, error: "Delivery failed" }, { status: 502 });
     }
 
     return NextResponse.json({ success: true, telegramOk, resendOk });

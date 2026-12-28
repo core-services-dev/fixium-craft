@@ -141,6 +141,8 @@ export const serviceAreasSection = {
     { label: "Furniture assembly in Greenfield", href: "/areas/greenfield-furniture-assembly" },
     { label: "Furniture assembly in Point Breeze", href: "/areas/point-breeze-furniture-assembly" },
     { label: "Drywall repair in Pittsburgh", href: "/services/drywall-repair" },
+    { label: "Door repair in Pittsburgh", href: "/services/door-repair" },
+    { label: "Rental property maintenance in Pittsburgh", href: "/services/property-maintenance" },
     { label: "IKEA PAX assembly in Pittsburgh", href: "/services/ikea-pax-assembly" },
     { label: "Office furniture assembly in Pittsburgh", href: "/services/office-furniture-assembly" },
     { label: "Patio furniture and grill assembly in Pittsburgh", href: "/services/outdoor-furniture-assembly" },
@@ -198,6 +200,7 @@ export const hero = {
   headline: "Professional Furniture Assembly & Handyman Services in Pittsburgh",
   subheadline:
     "Local furniture assembly for homes, apartments and offices, plus everyday home repairs — with an upfront flat-rate quote.",
+  slogan: "Repair before replace.",
   // Explicit B2B line, rendered under the subheadline in Hero().
   commercialLine:
     "Assembling office chairs, workstations, and furniture for Pittsburgh businesses, offices, and private homes.",
@@ -489,7 +492,7 @@ export const servicesSection = {
   // Button-style label at the bottom of every (fully clickable) service card.
   cardCta: "View Rates & Details",
   subheading:
-    "Four core services, one trusted local team. Pick a service to see what's included, common questions, and how to book.",
+    "Pick a service to see what's included, common questions, and how to book.",
 };
 
 // JSON-LD structured data (schema.org), rendered as a <script
@@ -728,7 +731,7 @@ export const quoteForm = {
   // Everything below the 4 core fields + photo lives in a collapsed
   // "optional" panel to keep first-glance friction low.
   moreDetailsLabel: "Add more details (optional)",
-  moreDetailsHint: "Job description, how to reach you, discounts",
+  moreDetailsHint: "Job description, best time, how to reach you, discounts",
   fields: {
     name: { label: "Full Name", placeholder: "Jane Smith", required: true },
     phone: {
@@ -775,14 +778,20 @@ export const quoteForm = {
           price: s.quotePrice || s.startingPrice,
           emoji: s.emoji,
         })),
+        { value: "doors", label: "Door & Hardware Repair", price: "From $49", emoji: "🚪" },
+        { value: "property", label: "Rental / Property Maintenance", price: "One quote per unit", emoji: "🏘️" },
         { value: "other", label: "Custom / Other Project", price: "Have a unique project? Let us know", emoji: "💬" },
       ],
+    },
+    preferredTime: {
+      label: "Best day or time (Optional)",
+      placeholder: "e.g. Saturday morning, or after 5 PM",
     },
     // Renamed from the old "Anything else we should know?" framing --
     // this is now the form's explicit "Job Description" field.
     notes: {
       label: "Job Description",
-      placeholder: "e.g. 2 IKEA PAX wardrobes, need TV wall mounted on drywall...",
+      placeholder: "e.g. 2 dressers and a bed frame, boxes are already in the bedroom...",
       helpText: "Tell us what you need done — the more detail, the more accurate your quote.",
     },
     // Deliberately called out as the single highest-leverage field for lead
@@ -1065,31 +1074,51 @@ export const faq = [
 export const serviceDetails = [
   {
     slug: "furniture-assembly",
-    heading: "Home & Commercial Furniture Assembly Services in Pittsburgh",
-    body: "IKEA and flat-pack, patio sets and office furniture, built and leveled.",
-    subFeatures: ["IKEA PAX Wardrobes", "Office Furniture Assembly Service", "Outdoor & Patio Furniture Assembly"],
+    quoteId: "assembly",
+    heading: "Furniture Assembly in Pittsburgh",
+    body: "Any flat-pack brand, built level and set in place.",
+    subFeatures: ["Beds & Bedroom Furniture", "Dressers, Bookcases & Shelving", "Tables, Chairs & TV Stands"],
     cta: "See furniture assembly",
   },
   {
+    slug: "ikea-assembly",
+    quoteId: "assembly",
+    heading: "IKEA Furniture Assembly",
+    body: "Send your order list and get one flat-rate price.",
+    subFeatures: ["MALM Beds & Dressers", "BILLY & KALLAX Storage", "PAX Wardrobes"],
+    cta: "See IKEA assembly",
+  },
+  {
+    slug: "office-furniture-assembly",
+    quoteId: "assembly",
+    heading: "Office Furniture Assembly",
+    body: "From one standing desk to a full set of workstations.",
+    subFeatures: ["Desks & Workstations", "Office Chairs", "Conference Tables & Reception Desks"],
+    cta: "See office assembly",
+  },
+  {
+    slug: "door-repair",
+    quoteId: "doors",
+    heading: "Door & Hardware Repair",
+    body: "Doors that stick, sag or will not latch.",
+    subFeatures: ["Hinges & Handles", "Closet & Cabinet Doors", "Door Closers"],
+    cta: "See door repair",
+  },
+  {
     slug: "handyman-repairs",
+    quoteId: "handyman",
     heading: "Local Handyman & Home Repairs in Pittsburgh",
-    body: "The small jobs on your list: drywall, fixtures, cabinet repairs.",
-    subFeatures: ["Drywall Patching", "Minor Plumbing & Electrical Fixtures", "Cabinet & Office Hardware Repair"],
+    body: "The small jobs on your list, handled in one visit.",
+    subFeatures: ["Cabinets & Drawers", "Minor Plumbing & Electrical Fixtures", "Drywall Patching"],
     cta: "See handyman services",
   },
   {
-    slug: "tv-mounting",
-    heading: "TV Wall Mounting & Shelf Installation in Pittsburgh",
-    body: "Stud-anchored and level, with hidden cables.",
-    subFeatures: ["TV Mounting on Drywall", "Flat-Screen TV Wall Mounting", "Cable Concealment & Shelves"],
-    cta: "See TV mounting",
-  },
-  {
-    slug: "locksmith",
-    heading: "Scheduled Locksmith & Smart Lock Installation",
-    body: "By appointment: lock repair, rekeying, smart locks and door opening for homes and offices.",
-    subFeatures: ["Smart Lock Installation", "Lock Repair, Rekeying & Replacement", "Scheduled Locked-Out Door Opening"],
-    cta: "See locksmith services",
+    slug: "property-maintenance",
+    quoteId: "property",
+    heading: "For Landlords & Property Managers",
+    body: "Turnover repairs and tenant lists, one quote per unit.",
+    subFeatures: ["Repairs Between Tenants", "Tenant Repair Lists", "Furnished & Airbnb Units"],
+    cta: "See property maintenance",
   },
 ];
 
@@ -1719,6 +1748,227 @@ export const servicePillars = [
         question: "Do I need to buy parts or materials myself?",
         answer:
           "Our technicians bring their own tools. For small jobs we can often supply common parts; for specific fixtures you want installed, send us the details in your photo or text and we'll confirm what's needed in your quote.",
+      },
+    ],
+  },
+  {
+    slug: "door-repair",
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "Door Problems We Fix",
+    title: "Door & Hardware Repair",
+    navLabel: "Door & Hardware Repair",
+    navBlurb: "Sticking doors, loose hinges, latches & closers",
+    icon: "repairs",
+    // No door job photo yet: swap in a real one when available.
+    image: "/images/work/repair-cabinet-after.jpg",
+    alt: "Repaired under-sink cabinet floor: a recent Fixium Craft home repair in Pittsburgh, PA",
+    description:
+      "Doors that stick, sag, rattle or will not latch, plus hinges, handles, stops and door closers. Repaired where possible, not replaced.",
+    features: [
+      "Sticking & sagging doors",
+      "Loose hinges & stripped screws",
+      "Doors that will not latch",
+      "Handles, stops & door closers",
+    ],
+    startingPrice: "From $49",
+    galleryCategories: ["handyman"],
+    galleryHeading: "Recent Handyman & Repair Work",
+    pricingHeading: "How Door Repair Is Priced",
+    pricing: [
+      {
+        label: "Minor door repairs",
+        price: "$49",
+        note: "Small repairs start here. Send a photo or a short video of the door closing and we'll quote the exact job.",
+      },
+    ],
+    badges: [
+      { icon: "🔧", label: "Repair before replace" },
+      { icon: "💬", label: "Quote from a photo or video" },
+    ],
+    h1: "Door Repair in Pittsburgh, PA",
+    metaTitle: "Door Repair Pittsburgh, PA | Sticking & Sagging | Fixium Craft",
+    metaDescription:
+      "Interior door sticking, sagging or not latching? Door and hinge repair in Pittsburgh, from $49. Text a photo or video for a flat-rate quote.",
+    intro: [
+      `Most bad doors do not need replacing. A door that rubs at the top corner usually has a loose hinge. One that will not latch is often a few millimeters out of line with the strike plate. Fixium Craft repairs interior doors and door hardware in ${business.address.city} homes, rentals and offices.`,
+      `Film the door opening and closing and text it to us. Ten seconds is usually enough to tell what is wrong and give you a price.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Doors that stick or sag",
+        items: [
+          "Hinges tightened, reset or replaced",
+          "Stripped screw holes filled or fitted with longer screws",
+          "Edges planed or sanded where the door rubs",
+          "Doors that scrape after new flooring or carpet",
+        ],
+      },
+      {
+        heading: "Doors that will not stay shut",
+        items: [
+          "Strike plate moved or adjusted so the latch catches",
+          "Worn passage and privacy handles swapped",
+          "Doors that swing open on their own",
+          "Rattling doors quieted",
+        ],
+      },
+      {
+        heading: "Closet, cabinet & office doors",
+        items: [
+          "Bifold and sliding closet doors back on track",
+          "Cabinet doors realigned and hinges replaced",
+          "Door closers adjusted or replaced",
+          "Door stops, sweeps and weatherstripping",
+        ],
+      },
+      {
+        heading: "When repair is not the answer",
+        items: [
+          "The door is split through or delaminating",
+          "The frame is rotten or badly out of square",
+          "It is a fire-rated door that needs a rated replacement",
+          "We will tell you before you pay for a repair that won't last",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does my door stick only in summer?",
+        answer:
+          "Wood swells in humid weather. If the door closes freely in winter, it needs a small amount taken off the edge that rubs, and that edge sealed again. We check the hinges first, because a sagging door sticks too.",
+      },
+      {
+        question: "Is it cheaper to repair or replace an interior door?",
+        answer:
+          "Repair is usually cheaper when the problem is a hinge, a latch or a tight edge. Replacement makes sense when the door is split, soaked or has a large hole. Send a photo and we'll tell you which one it is.",
+      },
+      {
+        question: "Can you fix a hole in a hollow-core door?",
+        answer:
+          "A small one can be filled, sanded and painted. A large hole rarely looks right afterwards, and a new door slab is often the better choice.",
+      },
+      {
+        question: "How long does a door repair take?",
+        answer:
+          "Many hinge and latch repairs take under an hour. Planing, sealing and repainting an edge takes longer because of drying time. You get an estimate with the quote.",
+      },
+      {
+        question: "Can you repair several doors in one visit?",
+        answer:
+          "Yes, and it is the best value. List every door that sticks, squeaks or will not close, and we'll quote them together.",
+      },
+    ],
+  },
+  {
+    slug: "property-maintenance",
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "What We Handle in a Rental",
+    title: "Rental & Property Maintenance",
+    navLabel: "Rental & Property Maintenance",
+    navBlurb: "Turnovers & repairs for landlords and managers",
+    icon: "repairs",
+    image: "/images/work/repair-cabinet-after.jpg",
+    alt: "Same under-sink cabinet with a clean, sealed white floor after repair",
+    description:
+      "Turnover repairs, tenant repair lists and furnished-rental setup for landlords, property managers and Airbnb hosts.",
+    features: [
+      "Repairs between tenants",
+      "Tenant repair lists, one visit",
+      "Furniture assembly for furnished units",
+      "Photos when the work is done",
+    ],
+    startingPrice: "From $49",
+    galleryCategories: ["handyman", "furniture"],
+    galleryItemIds: ["cabinet-ba", "ac-1", "dresser-1", "desk-1"],
+    galleryHeading: "Recent Repairs & Assembly",
+    pricingHeading: "How It Is Priced",
+    pricing: [
+      {
+        label: "Minor repairs",
+        price: "$49",
+        note: "Starting price. Send the full list for the unit and we'll quote it as one flat rate.",
+      },
+      {
+        label: "Furniture assembly",
+        price: "$59",
+        note: "Starting price for furnished rentals. Quoted from your order list.",
+      },
+    ],
+    badges: [
+      { icon: "✓", label: "One quote per unit" },
+      { icon: "📷", label: "Before & after photos" },
+    ],
+    h1: "Rental Property Maintenance in Pittsburgh, PA",
+    metaTitle: "Rental Property Maintenance Pittsburgh, PA | Fixium Craft",
+    metaDescription:
+      "Turnover repairs and tenant repair lists for Pittsburgh landlords, property managers and Airbnb hosts. One flat-rate quote per unit, photos when done.",
+    intro: [
+      `A tenant moves out on the 31st and the next one arrives on the 3rd. In between there are nail holes, a closet door off its track and a cabinet that will not close. Fixium Craft takes the whole list for ${business.address.city} landlords, property managers and Airbnb hosts.`,
+      `Send your inspection notes or photos. You get one price for the unit, an appointment, and photos of the finished work, so you don't have to be there.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Between tenants",
+        items: [
+          "Nail holes and small wall damage patched",
+          "Doors, cabinets and drawers adjusted",
+          "Curtain rods, blinds and towel bars refitted",
+          "Caulk renewed around tubs and sinks",
+        ],
+      },
+      {
+        heading: "While someone lives there",
+        items: [
+          "Repair requests from your tenant handled in one visit",
+          "Appointment arranged with the tenant, if you want us to",
+          "Running toilets, faucets and showerheads",
+          "Light fixture swaps",
+        ],
+      },
+      {
+        heading: "Furnished units & Airbnb",
+        items: [
+          "Beds, dressers, tables and desks assembled",
+          "Dressers and bookcases fastened to the wall",
+          "Loose furniture and hardware tightened between guests",
+          "Shelves and hooks put up",
+        ],
+      },
+      {
+        heading: "What needs another trade",
+        items: [
+          "New wiring or panel work: licensed electrician",
+          "Gas, main lines or moved pipes: licensed plumber",
+          "Roofing, structural work and mold removal",
+          "We'll tell you when an item on your list is one of these",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How fast can you turn a unit around?",
+        answer:
+          "It depends on the list. Many turnover lists are a day of work; wall repairs may need extra drying time. Send the list before the tenant moves out and we can hold a date.",
+      },
+      {
+        question: "Do I need to be at the property?",
+        answer:
+          "No. Leave a lockbox code or arrange access with the tenant. We send photos before and after.",
+      },
+      {
+        question: "Do you work with one-unit landlords?",
+        answer:
+          "Yes. One apartment, a duplex or several addresses are all fine. Each unit gets its own quote, which keeps your records simple.",
+      },
+      {
+        question: "Do you offer a monthly contract?",
+        answer:
+          "Not a fixed plan. You send us work when you have it. If you'd like a regular visit, for example every three months, tell us what to check and we'll quote it.",
+      },
+      {
+        question: "What should a good repair list include?",
+        answer:
+          "The room, the problem and a photo for each item, plus the date the unit is empty and how we get in.",
       },
     ],
   },

@@ -25,6 +25,8 @@ const PILLAR_UPDATED: Record<string, Date> = {
   "outdoor-furniture-assembly": SERVICES_UPDATED,
   "handyman-repairs": SERVICES_UPDATED,
   "drywall-repair": SERVICES_UPDATED,
+  "door-repair": SERVICES_UPDATED,
+  "property-maintenance": SERVICES_UPDATED,
   "tv-mounting": SERVICES_UPDATED,
 };
 

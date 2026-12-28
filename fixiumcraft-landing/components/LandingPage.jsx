@@ -367,9 +367,8 @@ function selectServiceAndScroll(serviceId) {
 
 function ServiceCard({ item, pillar }) {
   const Icon = PILLAR_ICONS[pillar.icon] || Wrench;
-  // Quote-form option for this card, matched through the service's page URL
-  // so the two data lists never need a separate slug-to-id table.
-  const quoteService = services.find((s) => s.learnMoreHref === `/services/${item.slug}`);
+  // Quote-form option pre-selected by this card's button.
+  const quoteId = item.quoteId || services.find((s) => s.learnMoreHref === `/services/${item.slug}`)?.id;
   return (
     <article className="surface-card surface-card-hover group relative flex h-full flex-col p-6">
       <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
@@ -393,13 +392,13 @@ function ServiceCard({ item, pillar }) {
         ))}
       </ul>
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
-        <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">
+        <span className="whitespace-nowrap rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">
           {pillar.startingPrice}
         </span>
         <button
           type="button"
-          onClick={() => quoteService && selectServiceAndScroll(quoteService.id)}
-          className="relative z-10 inline-flex items-center gap-1.5 rounded-lg bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition group-hover:bg-blue-900"
+          onClick={() => quoteId && selectServiceAndScroll(quoteId)}
+          className="relative z-10 inline-flex items-center gap-1.5 rounded-lg bg-blue-800 whitespace-nowrap px-3 py-2.5 text-sm font-semibold text-white transition group-hover:bg-blue-900"
         >
           {servicesSection.cardCta}
           <ArrowRight
@@ -412,9 +411,9 @@ function ServiceCard({ item, pillar }) {
   );
 }
 
-// The homepage services section: 4 cards (data: `serviceDetails` for the
+// The homepage services section: 6 cards (data: `serviceDetails` for the
 // copy, `servicePillars` for prices and icons), each linking to its own SEO
-// page under /services/<slug>. The section label is a <p>, so the four
+// page under /services/<slug>. The section label is a <p>, so the
 // service <h2>s are the only headings in this block.
 function ServicePillars() {
   return (
@@ -426,7 +425,7 @@ function ServicePillars() {
           </p>
           <p className="mt-3 text-slate-600">{servicesSection.subheading}</p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {serviceDetails.map((item) => {
             const pillar = servicePillars.find((p) => p.slug === item.slug);
             return pillar ? <ServiceCard key={item.slug} item={item} pillar={pillar} /> : null;
@@ -575,6 +574,7 @@ const EMPTY_FORM_DATA = {
   streetAddress: "",
   services: [],
   notes: "",
+  preferredTime: "",
   preferredContactMethod: quoteForm.fields.preferredContactMethod.defaultValue || "text",
   discountFirstTime: false,
   discountMilitaryFirstResponder: false,
@@ -797,6 +797,7 @@ function QuoteForm() {
       submission.append("street_address", formData.streetAddress.trim());
       submission.append("service_needed", selectedServiceLabels.join(", "));
       submission.append("message", formData.notes);
+      submission.append("preferred_time", formData.preferredTime.trim());
       submission.append("preferred_contact_method", formData.preferredContactMethod);
       // 3 individual discount flags instead of one combined boolean -- the
       // server only ever applies a single 10% discount per job even if
@@ -1112,6 +1113,22 @@ function QuoteForm() {
             )}
           </div>
 
+          <div>
+            <label htmlFor="preferredTime" className="text-sm font-medium text-slate-700">
+              {quoteForm.fields.preferredTime.label}
+            </label>
+            <input
+              id="preferredTime"
+              name="preferredTime"
+              type="text"
+              maxLength={100}
+              value={formData.preferredTime}
+              onChange={handleChange}
+              placeholder={quoteForm.fields.preferredTime.placeholder}
+              className={INPUT_BASE}
+            />
+          </div>
+
           {/* Preferred Contact Method — a simple 3-way pill group, same
               toggle pattern as the service pills above but single-select. */}
           <fieldset>
@@ -1190,8 +1207,9 @@ function QuoteForm() {
           </details>
 
           {status === "error" && (
-            <p className="rounded-lg bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
-              {quoteForm.errorMessage}
+            <p role="alert" className="rounded-lg bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+              {quoteForm.errorMessage}{" "}
+              <a href={business.phoneHref} className="font-semibold underline">{business.phoneDisplay}</a>
             </p>
           )}
 

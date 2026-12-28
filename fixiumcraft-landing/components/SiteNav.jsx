@@ -254,6 +254,8 @@ const SMS_BY_SERVICE = {
   "office-furniture-assembly": "Hi Fixium Craft, I need office furniture assembled. Item list or photo:",
   "outdoor-furniture-assembly": "Hi Fixium Craft, I need outdoor furniture or a grill assembled. Product link or photo:",
   "ikea-assembly": "Hi Fixium Craft, I need IKEA furniture assembled. Item list or photo:",
+  "door-repair": "Hi Fixium Craft, I have a door that needs fixing. Photo or video attached:",
+  "property-maintenance": "Hi Fixium Craft, I have a repair list for a rental. Address and photos:",
   "drywall-repair": "Hi Fixium Craft, I have a hole in my wall. Photo attached:",
   locksmith: "Hi Fixium Craft, I'd like to book a lock install or rekey. Door photo:",
 };

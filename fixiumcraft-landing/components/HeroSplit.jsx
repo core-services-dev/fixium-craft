@@ -33,6 +33,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-slate-950/75" aria-hidden="true" />
 
       <div className="mx-auto max-w-4xl text-center">
+        <p className="mb-3 text-sm font-semibold tracking-wide text-orange-300 sm:text-base">{hero.slogan}</p>
         <h1 className="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           {hero.headline}
         </h1>
@@ -58,6 +59,13 @@ export default function Hero() {
             {hero.secondaryCtas[0].label}
           </a>
         </div>
+
+        <p className="mt-4 text-sm text-slate-200">
+          Or call{" "}
+          <a href={business.phoneHref} className="font-semibold text-white underline underline-offset-2">
+            {business.phoneDisplay}
+          </a>
+        </p>
 
         {/* Trust bar directly under the CTAs. */}
         <ul className="mx-auto mt-8 flex max-w-4xl flex-col items-center justify-center gap-3 border-t border-white/20 pt-6 text-sm font-medium text-slate-100 sm:flex-row sm:gap-0 sm:divide-x sm:divide-white/20 md:mt-12">
