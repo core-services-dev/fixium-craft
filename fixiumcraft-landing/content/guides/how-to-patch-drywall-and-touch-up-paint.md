@@ -4,8 +4,9 @@ metaTitle: "How to Patch Drywall & Touch Up Paint"
 description: "Patch drywall holes and touch up paint with no visible marks. Step-by-step guide to patching, feathering, priming and matching paint."
 summary: "Patch drywall holes, feather the compound, prime and match the paint so the repair disappears."
 category: handyman
+service: drywall-repair
 date: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-28
 totalTime: PT3H
 ctaTitle: "Want a Repair You Can't Find? Hire Fixium Craft"
 ctaText: "Patching drywall well takes patience, the right tools and a good eye for finishing. If you want it done right the first time, our Pittsburgh handyman team will repair, prime and paint the wall so the damage is gone for good. Flat-rate pricing and same-day slots are available."
@@ -121,7 +122,7 @@ Heavy layers crack, shrink and leave ridges that sanding can't hide.
 
 ## When to Hire a Professional
 
-Call a handyman if the hole is larger than 6 inches, the drywall is damp or stained, the ceiling is textured and older than the 1980s, electrical or plumbing is involved, or you want the finish to be invisible in every light. Our [handyman services in Pittsburgh](/services/handyman-repairs) start at $49 flat-rate, with the patching, priming and paint touch-up done in one visit.
+Call a handyman if the hole is larger than 6 inches, the drywall is damp or stained, the ceiling is textured and older than the 1980s, electrical or plumbing is involved, or you want the finish to be invisible in every light. Our [drywall repair service in Pittsburgh](/services/drywall-repair) starts at $49 flat-rate and covers patching, priming and paint touch-up. Got other small fixes waiting? See our [handyman services](/services/handyman-repairs).
 
 ## Frequently Asked Questions
 

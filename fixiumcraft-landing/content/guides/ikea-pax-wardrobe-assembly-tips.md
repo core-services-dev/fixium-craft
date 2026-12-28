@@ -4,8 +4,9 @@ metaTitle: "IKEA PAX Wardrobe Assembly Tips"
 description: "Practical IKEA PAX wardrobe assembly tips: plan the layout, build the frame square, level it, anchor it to the wall and hang doors that close right."
 summary: "A step-by-step PAX assembly guide covering planning, frame building, squaring, leveling, wall anchoring, interior fittings and door alignment, with safety notes first."
 category: furniture-assembly
+service: ikea-assembly
 date: 2026-11-03
-updated: 2026-11-03
+updated: 2026-12-28
 totalTime: PT4H
 ctaTitle: "Rather not build the PAX yourself?"
 ctaText: "Furniture assembly in Pittsburgh from $59, flat-rate. Text us a photo of your PAX boxes and we'll quote the job."
@@ -124,9 +125,9 @@ Many people build a single PAX frame without trouble. A larger project is differ
 
 It is also worth calling someone if you are not confident anchoring the wardrobe into your wall type, if the floor or walls are uneven, or if you simply would rather not spend a Saturday on it.
 
-Fixium Craft handles [furniture assembly in Pittsburgh](/services/furniture-assembly) for homes and offices, including IKEA PAX wardrobes, beds, desks and more. Furniture assembly starts from $59, flat-rate, and we can quote from a photo of your boxes or planner printout.
+Fixium Craft offers [IKEA assembly in Pittsburgh](/services/ikea-assembly) for homes and offices, including PAX wardrobes, beds, desks and more. Furniture assembly starts from $59, flat-rate, and we can quote from a photo of your boxes or planner printout.
 
-If something still looks off after the build, small hinge and foot adjustments usually fix it. And if you would rather have it done once and done right, you can book PAX assembly through our [furniture assembly service](/services/furniture-assembly).
+If something still looks off after the build, small hinge and foot adjustments usually fix it. And if you would rather have it done once and done right, you can book PAX assembly through our [IKEA assembly service](/services/ikea-assembly).
 
 ## Frequently asked questions
 

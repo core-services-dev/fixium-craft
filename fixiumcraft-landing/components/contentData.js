@@ -140,6 +140,7 @@ export const serviceAreasSection = {
     { label: "Furniture assembly in Oakland", href: "/areas/oakland-furniture-assembly" },
     { label: "Furniture assembly in Greenfield", href: "/areas/greenfield-furniture-assembly" },
     { label: "Furniture assembly in Point Breeze", href: "/areas/point-breeze-furniture-assembly" },
+    { label: "Drywall repair in Pittsburgh", href: "/services/drywall-repair" },
     { label: "Office furniture assembly in Pittsburgh", href: "/services/furniture-assembly" },
   ],
 };
@@ -326,7 +327,7 @@ export const services = [
       {
         name: "Handyman for Small Jobs",
         description:
-          "Handyman for small jobs near you in Pittsburgh, PA: bundle your to-do list into one flat-rate visit starting from $49.",
+          "Handyman for small jobs in Pittsburgh, PA: bundle your to-do list into one flat-rate visit starting from $49.",
       },
     ],
     startingPrice: "From $49",
@@ -352,7 +353,7 @@ export const services = [
       {
         name: "TV Wall Mounting in Pittsburgh",
         description:
-          "TV wall mounting service near you in Pittsburgh, PA (fixed, tilting or full-motion), stud-anchored with cable concealment, at a flat rate starting from $89.",
+          "TV wall mounting in Pittsburgh, PA (fixed, tilting or full-motion), stud-anchored with cable concealment, at a flat rate starting from $89.",
       },
       {
         name: "TV Mounting on Drywall",
@@ -1070,14 +1071,14 @@ export const serviceDetails = [
   {
     slug: "handyman-repairs",
     heading: "Local Handyman & Home Repairs in Pittsburgh",
-    body: "Handyman for small jobs near you: drywall, fixtures, cabinet repairs.",
+    body: "The small jobs on your list: drywall, fixtures, cabinet repairs.",
     subFeatures: ["Drywall Patching", "Minor Plumbing & Electrical Fixtures", "Cabinet & Office Hardware Repair"],
     cta: "See handyman services",
   },
   {
     slug: "tv-mounting",
     heading: "TV Wall Mounting & Shelf Installation in Pittsburgh",
-    body: "TV wall mounting service near you: stud-anchored, with hidden cables.",
+    body: "Stud-anchored and level, with hidden cables.",
     subFeatures: ["TV Mounting on Drywall", "Flat-Screen TV Wall Mounting", "Cable Concealment & Shelves"],
     cta: "See TV mounting",
   },
@@ -1353,7 +1354,7 @@ export const servicePillars = [
     metaDescription:
       "Pittsburgh handyman for drywall patching, cabinet repair, minor plumbing & electrical fixtures, and home upkeep. Flat-rate quotes.",
     intro: [
-      `Fixium Craft is a local handyman for small jobs near you in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like drywall patching, cabinet repair, minor plumbing and electrical fixtures, and general home upkeep.`,
+      `Fixium Craft is a local handyman for small jobs in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like drywall patching, cabinet repair, minor plumbing and electrical fixtures, and general home upkeep.`,
       `Send photos of everything on your list and we'll quote it as one flat-rate visit. We work across Pittsburgh and nearby suburbs.`,
     ],
     taskGroups: [
@@ -1394,14 +1395,14 @@ export const servicePillars = [
     ],
     faqs: [
       {
-        question: "Is there a handyman for small jobs near me?",
+        question: "Do you take very small jobs?",
         answer:
-          "Yes. We're a Pittsburgh handyman who takes the small jobs other companies skip: a wall patch, a cabinet door, a faucet swap. Visits start at $49 flat-rate.",
+          "Yes: a wall patch, a cabinet door, a faucet swap. Visits start at $49 flat-rate.",
       },
       {
-        question: "Is there a handyman near me in Pittsburgh, PA?",
+        question: "Which areas do you cover, and when?",
         answer:
-          "Yes. We serve the city and nearby neighborhoods, 7 AM to 11 PM. Send your ZIP code and we'll confirm availability.",
+          "We work across Pittsburgh and nearby neighborhoods, 7 AM to 11 PM. Send your ZIP code and we'll confirm availability.",
       },
       {
         question: "What counts as a small handyman job?",
@@ -1427,6 +1428,120 @@ export const servicePillars = [
         question: "Do I need to buy parts or materials myself?",
         answer:
           "Our technicians bring their own tools. For small jobs we can often supply common parts; for specific fixtures you want installed, send us the details in your photo or text and we'll confirm what's needed in your quote.",
+      },
+    ],
+  },
+  {
+    slug: "drywall-repair",
+    // Own URL for the "drywall repair Pittsburgh" search. Same scope and price
+    // as the drywall work already listed on /services/handyman-repairs.
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "Drywall Repairs We Handle",
+    title: "Drywall Repair",
+    navLabel: "Drywall Repair",
+    navBlurb: "Small holes, dents, nail pops & touch-ups",
+    icon: "repairs",
+    // No drywall job photo yet: swap in a real one when available.
+    image: "/images/work/repair-cabinet-after.jpg",
+    alt: "Repaired under-sink cabinet floor: a recent Fixium Craft home repair in Pittsburgh, PA",
+    description:
+      "Patching for doorknob holes, dents, anchor holes and nail pops, sanded smooth and touched up. Quoted from a photo before we start.",
+    features: [
+      "Doorknob holes, dents & dings",
+      "Anchor, screw & nail holes",
+      "Sanding, priming & touch-ups",
+      "Several patches in one booking",
+    ],
+    startingPrice: "From $49",
+    galleryCategories: ["handyman"],
+    galleryHeading: "Recent Handyman & Repair Work",
+    pricingHeading: "How Drywall Repair Is Priced",
+    pricing: [
+      {
+        label: "Small drywall repairs",
+        price: "$49",
+        note: "Minor home repairs start here. The exact price depends on the size and number of holes, the wall texture and the paint.",
+      },
+    ],
+    badges: [
+      { icon: "💬", label: "Photo quotes by text" },
+      { icon: "✓", label: "Price confirmed before work" },
+    ],
+    h1: "Drywall Repair in Pittsburgh, PA",
+    metaTitle: "Drywall Repair Pittsburgh, PA | Small Holes | Fixium Craft",
+    metaDescription:
+      "Hole in the wall? Small drywall repair in Pittsburgh: doorknob holes, dents, anchor holes and nail pops. Text a photo for a flat-rate quote, from $49.",
+    intro: [
+      `A doorknob went through the wall, the old TV mount left four big holes, or you are moving out and the walls need to look right again. Fixium Craft patches small drywall damage in ${business.address.city} homes, apartments and offices, starting at $49.`,
+      `Text us a photo of the damage with something next to it for scale, like a coin or your hand. We'll reply with a flat-rate price before you book.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Holes & dents",
+        items: [
+          "Doorknob holes and furniture dents",
+          "Holes left by wall anchors, shelves and TV mounts",
+          "Nail and screw holes, including move-out patching",
+          "Nail pops and small surface cracks",
+        ],
+      },
+      {
+        heading: "Finishing the patch",
+        items: [
+          "Thin coats of compound, feathered past the edges",
+          "Sanding until the patch sits flush with the wall",
+          "Primer, so the patch does not show as a dull spot",
+          "Paint touch-up, best with your leftover paint",
+        ],
+      },
+      {
+        heading: "What to send us",
+        items: [
+          "One close-up and one photo of the whole wall",
+          "The rough size of each hole",
+          "Whether the wall is smooth or textured",
+          "Whether you have the original paint",
+        ],
+      },
+      {
+        heading: "Good to know first",
+        items: [
+          "Damp, stained or soft drywall: the leak has to be fixed first",
+          "Suspected mold or lead paint: call a certified specialist",
+          "Full walls, ceilings or new drywall: send a photo and we'll tell you if it is a fit",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to patch a hole in drywall?",
+        answer:
+          "Our small repairs start at $49. The size and number of holes, the wall texture and the paint decide the final price. Send a photo and you get a flat-rate quote before booking.",
+      },
+      {
+        question: "Can a drywall patch be finished in one visit?",
+        answer:
+          "Nail holes and small dents often can. Larger patches need several coats of compound that dry in between, so they may need a second visit. We tell you which one to expect when we quote.",
+      },
+      {
+        question: "Will I be able to see the patch afterwards?",
+        answer:
+          "The patch itself is feathered, sanded and primed so it sits flush. Paint is the harder part: walls fade, so even the right color can look slightly different. If you want no visible difference, painting the wall corner to corner is the safest option.",
+      },
+      {
+        question: "Do you have the paint, or should I?",
+        answer:
+          "Leftover paint from the same wall gives the best match. If you don't have any, send us the brand and color name if you know them, and we'll go over the options in your quote.",
+      },
+      {
+        question: "My house has plaster walls. Can you patch those?",
+        answer:
+          "Many older Pittsburgh homes have plaster instead of drywall, and it is repaired differently. Send a photo and we'll tell you whether it is a job for us.",
+      },
+      {
+        question: "Can you fix other things in the same visit?",
+        answer:
+          "Yes. Add the sticking door, loose cabinet hinge or curtain rod to your list, and we'll quote everything together.",
       },
     ],
   },
@@ -1468,7 +1583,7 @@ export const servicePillars = [
     metaDescription:
       "TV wall mounting in Pittsburgh, PA: stud-anchored, level, with hidden cables and shelf installation. Flat-rate from $89. Free quote.",
     intro: [
-      `Looking for a TV wall mounting service near you in ${business.address.city}, ${business.address.state}? Fixium Craft mounts TVs on fixed, tilting and full-motion brackets, anchored into studs and hung level the first time, with cables concealed for a clean finish.`,
+      `Fixium Craft mounts TVs in ${business.address.city}, ${business.address.state} on fixed, tilting and full-motion brackets, anchored into studs and hung level the first time, with cables concealed for a clean finish.`,
       `We work across Pittsburgh and nearby suburbs. Every quote is flat-rate and upfront before we start.`,
     ],
     taskGroups: [
@@ -1499,9 +1614,9 @@ export const servicePillars = [
           "TV mounting starts at $89, flat-rate, stud-anchored and level, with cable concealment available. You get your exact quote by text before we start.",
       },
       {
-        question: "Is there a TV wall mounting service near me in Pittsburgh?",
+        question: "How soon can you mount my TV?",
         answer:
-          "Yes. We're a local TV wall mounting service covering Pittsburgh and nearby neighborhoods, with same-day and next-day slots usually available.",
+          "Same-day and next-day slots are usually available across Pittsburgh and nearby neighborhoods. Text us your ZIP code and we'll confirm the soonest opening.",
       },
       {
         question: "Can you do TV mounting on drywall?",

@@ -42,6 +42,14 @@ export const diyVsHire: Record<string, { diy: string[]; pro: string[] } | undefi
     diy: ["Patch, dry, sand, prime, paint: several trips to the store", "A visible patch if the paint doesn't match"],
     pro: ["Flat rate from $49, one visit", "Patch, prime and touch-up done together"],
   },
+  "ikea-assembly": {
+    diy: ["Your weekend, plus tools you may not own", "Over-tightening strips particleboard", "Tall pieces must be anchored to a stud"],
+    pro: ["Flat rate from $59, quoted before we start", "Anchored, level, no leftover screws", "Packaging cleaned up and hauled out"],
+  },
+  "drywall-repair": {
+    diy: ["Patch, dry, sand, prime, paint: several trips to the store", "A visible patch if the paint doesn't match"],
+    pro: ["Flat rate from $49, quoted from a photo", "Patched, sanded, primed and touched up"],
+  },
   "tv-mounting": undefined,
   locksmith: undefined,
 };
