@@ -17,13 +17,16 @@ import { AREAS } from "@/components/areasData";
 // when site copy actually changes; guides use their own `updated` date.
 const SITE_UPDATED = new Date("2026-11-21");
 const ASSEMBLY_UPDATED = new Date("2026-12-27");
-const REPAIRS_UPDATED = new Date("2026-12-28");
+const SERVICES_UPDATED = new Date("2026-12-28");
 const PILLAR_UPDATED: Record<string, Date> = {
-  "furniture-assembly": ASSEMBLY_UPDATED,
-  "ikea-assembly": ASSEMBLY_UPDATED,
-  "handyman-repairs": REPAIRS_UPDATED,
-  "drywall-repair": REPAIRS_UPDATED,
-  "tv-mounting": REPAIRS_UPDATED,
+  "furniture-assembly": SERVICES_UPDATED,
+  "ikea-assembly": SERVICES_UPDATED,
+  "ikea-pax-assembly": SERVICES_UPDATED,
+  "office-furniture-assembly": SERVICES_UPDATED,
+  "outdoor-furniture-assembly": SERVICES_UPDATED,
+  "handyman-repairs": SERVICES_UPDATED,
+  "drywall-repair": SERVICES_UPDATED,
+  "tv-mounting": SERVICES_UPDATED,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,10 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = SITE_UPDATED;
 
   return [
-    { url: `${base}/`, lastModified: REPAIRS_UPDATED, changeFrequency: "daily", priority: 1.0 },
+    { url: `${base}/`, lastModified: SERVICES_UPDATED, changeFrequency: "daily", priority: 1.0 },
 
     // Services hub + one entry per service landing page.
-    { url: `${base}/services`, lastModified: REPAIRS_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/services`, lastModified: SERVICES_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     ...servicePillars.map((page) => ({
       url: `${base}/services/${page.slug}`,
       lastModified: PILLAR_UPDATED[page.slug] ?? now,

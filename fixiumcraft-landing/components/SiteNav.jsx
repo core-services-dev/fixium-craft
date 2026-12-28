@@ -15,6 +15,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { business, navSection, servicePillars } from "./contentData";
 
+// Sub-pages (with a `parent`) are reached from their parent service page.
+const menuServices = servicePillars.filter((p) => !p.parent);
+
 const BTN_PRIMARY =
   "rounded-lg bg-cta font-semibold text-slate-950 transition hover:bg-cta-hover";
 const BTN_OUTLINE_DARK =
@@ -138,7 +141,7 @@ export function SiteNav() {
             </button>
             {servicesOpen && (
               <div className="absolute left-1/2 top-full z-50 mt-3 w-72 -translate-x-1/2 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
-                {servicePillars.map((p) => (
+                {menuServices.map((p) => (
                   <Link
                     key={p.slug}
                     href={`/services/${p.slug}`}
@@ -196,7 +199,7 @@ export function SiteNav() {
             {navSection.servicesLabel}
           </p>
           <ul className="space-y-1">
-            {servicePillars.map((p) => (
+            {menuServices.map((p) => (
               <li key={p.slug}>
                 <Link
                   href={`/services/${p.slug}`}
@@ -247,6 +250,9 @@ const SMS_BY_SERVICE = {
   "furniture-assembly": "Hi Fixium Craft, I need furniture assembled. Here's a photo:",
   "tv-mounting": "Hi Fixium Craft, I need a TV mounted. Size and wall type:",
   "handyman-repairs": "Hi Fixium Craft, I have a repair list. Photos attached:",
+  "ikea-pax-assembly": "Hi Fixium Craft, I need a PAX wardrobe assembled. Here's my IKEA plan:",
+  "office-furniture-assembly": "Hi Fixium Craft, I need office furniture assembled. Item list or photo:",
+  "outdoor-furniture-assembly": "Hi Fixium Craft, I need outdoor furniture or a grill assembled. Product link or photo:",
   "ikea-assembly": "Hi Fixium Craft, I need IKEA furniture assembled. Item list or photo:",
   "drywall-repair": "Hi Fixium Craft, I have a hole in my wall. Photo attached:",
   locksmith: "Hi Fixium Craft, I'd like to book a lock install or rekey. Door photo:",

@@ -127,7 +127,7 @@ It is also worth calling someone if you are not confident anchoring the wardrobe
 
 Fixium Craft offers [IKEA assembly in Pittsburgh](/services/ikea-assembly) for homes and offices, including PAX wardrobes, beds, desks and more. Furniture assembly starts from $59, flat-rate, and we can quote from a photo of your boxes or planner printout.
 
-If something still looks off after the build, small hinge and foot adjustments usually fix it. And if you would rather have it done once and done right, you can book PAX assembly through our [IKEA assembly service](/services/ikea-assembly).
+If something still looks off after the build, small hinge and foot adjustments usually fix it. And if you would rather have it done once and done right, you can book our [IKEA PAX assembly service](/services/ikea-pax-assembly).
 
 ## Frequently asked questions
 
