@@ -110,6 +110,7 @@ function Lightbox({ photo, onClose }) {
 export default function WorkGallery({
   id = "gallery",
   categories = /** @type {string[] | null} */ (null), // optional: restrict to these category ids, e.g. ["locksmith"]
+  itemIds = /** @type {string[] | null} */ (null), // optional: show only these photos, by item id
   initialCount = 0, // optional: show this many first, with a "Show all" button
   heading = projectsGallery.heading,
   subheading = projectsGallery.subheading,
@@ -121,8 +122,11 @@ export default function WorkGallery({
 
   const scoped = useMemo(
     () =>
-      projectsGallery.items.filter((item) => !categories || categories.includes(item.category)),
-    [categories]
+      projectsGallery.items.filter(
+        (item) =>
+          (!categories || categories.includes(item.category)) && (!itemIds || itemIds.includes(item.id))
+      ),
+    [categories, itemIds]
   );
   const tabs = projectsGallery.categories.filter(
     (c) => c.id === "all" || scoped.some((item) => item.category === c.id)

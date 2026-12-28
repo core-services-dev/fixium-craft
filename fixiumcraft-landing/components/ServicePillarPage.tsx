@@ -58,7 +58,10 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
   if (!page) return null;
 
   const base = seo.canonicalUrl.replace(/\/$/, "");
-  const others = servicePillars.filter((p) => p.slug !== slug);
+  const children = servicePillars.filter((p) => p.parent === slug);
+  const parent = page.parent ? getPillar(page.parent) : undefined;
+  // Sub-pages already linked near the top are not repeated under "Other Services".
+  const others = servicePillars.filter((p) => p.slug !== slug && p.parent !== slug);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -234,8 +237,29 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
             {slug === "furniture-assembly" && (
               <p className="mt-3 text-base text-slate-600">Have an IKEA order? <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">See IKEA-specific assembly, PAX preparation and quotes.</Link></p>
             )}
+            {children.length > 0 && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-base text-slate-600">
+                {children.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/services/${c.slug}`} className="font-semibold text-blue-800 underline">{c.title}</Link>: {c.navBlurb}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {slug === "ikea-pax-assembly" && (
+              <p className="mt-3 text-base text-slate-600">Building it yourself? <Link href="/guides/ikea-pax-wardrobe-assembly-tips" className="font-semibold text-blue-800 underline">Read our PAX assembly tips.</Link> Ordered more than a wardrobe? See <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">IKEA furniture assembly.</Link></p>
+            )}
+            {parent && slug !== "ikea-pax-assembly" && (
+              <p className="mt-3 text-base text-slate-600">Something else to build? See all <Link href={`/services/${parent.slug}`} className="font-semibold text-blue-800 underline">furniture assembly in Pittsburgh.</Link></p>
+            )}
+            {slug === "handyman-repairs" && (
+              <p className="mt-3 text-base text-slate-600">Hole in the wall? <Link href="/services/drywall-repair" className="font-semibold text-blue-800 underline">See our drywall repair service and how it is priced.</Link></p>
+            )}
+            {slug === "drywall-repair" && (
+              <p className="mt-3 text-base text-slate-600">Doing it yourself? <Link href="/guides/how-to-patch-drywall-and-touch-up-paint" className="font-semibold text-blue-800 underline">Read our step-by-step patching guide.</Link> Have a longer list of fixes? See our <Link href="/services/handyman-repairs" className="font-semibold text-blue-800 underline">handyman repairs.</Link></p>
+            )}
             {slug === "ikea-assembly" && (
-              <p className="mt-3 text-base text-slate-600">Planning a wardrobe? <Link href="/guides/ikea-pax-wardrobe-assembly-tips" className="font-semibold text-blue-800 underline">Read our PAX assembly preparation guide.</Link> For other brands or office furniture, see our <Link href="/services/furniture-assembly" className="font-semibold text-blue-800 underline">general furniture assembly service.</Link></p>
+              <p className="mt-3 text-base text-slate-600">Building a wardrobe? <Link href="/services/ikea-pax-assembly" className="font-semibold text-blue-800 underline">See IKEA PAX assembly.</Link> For other brands or office furniture, see our <Link href="/services/furniture-assembly" className="font-semibold text-blue-800 underline">general furniture assembly service.</Link></p>
             )}
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {page.taskGroups.map((group) => (
@@ -266,6 +290,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
       <WorkGallery
         id="gallery"
         categories={page.galleryCategories}
+        itemIds={page.galleryItemIds ?? null}
         heading={page.galleryHeading}
         subheading="Real jobs we've done. Tap any photo to enlarge."
         className="bg-slate-50"

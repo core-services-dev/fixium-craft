@@ -36,6 +36,8 @@ const BANNER_LABELS: Record<string, string> = {
   "furniture-assembly": "Furniture assembly",
   "tv-mounting": "TV mounting",
   "handyman-repairs": "Handyman repairs",
+  "ikea-assembly": "IKEA assembly",
+  "drywall-repair": "Drywall repair",
   locksmith: "Smart lock installs",
 };
 

@@ -140,7 +140,10 @@ export const serviceAreasSection = {
     { label: "Furniture assembly in Oakland", href: "/areas/oakland-furniture-assembly" },
     { label: "Furniture assembly in Greenfield", href: "/areas/greenfield-furniture-assembly" },
     { label: "Furniture assembly in Point Breeze", href: "/areas/point-breeze-furniture-assembly" },
-    { label: "Office furniture assembly in Pittsburgh", href: "/services/furniture-assembly" },
+    { label: "Drywall repair in Pittsburgh", href: "/services/drywall-repair" },
+    { label: "IKEA PAX assembly in Pittsburgh", href: "/services/ikea-pax-assembly" },
+    { label: "Office furniture assembly in Pittsburgh", href: "/services/office-furniture-assembly" },
+    { label: "Patio furniture and grill assembly in Pittsburgh", href: "/services/outdoor-furniture-assembly" },
   ],
 };
 
@@ -326,7 +329,7 @@ export const services = [
       {
         name: "Handyman for Small Jobs",
         description:
-          "Handyman for small jobs near you in Pittsburgh, PA: bundle your to-do list into one flat-rate visit starting from $49.",
+          "Handyman for small jobs in Pittsburgh, PA: bundle your to-do list into one flat-rate visit starting from $49.",
       },
     ],
     startingPrice: "From $49",
@@ -352,7 +355,7 @@ export const services = [
       {
         name: "TV Wall Mounting in Pittsburgh",
         description:
-          "TV wall mounting service near you in Pittsburgh, PA (fixed, tilting or full-motion), stud-anchored with cable concealment, at a flat rate starting from $89.",
+          "TV wall mounting in Pittsburgh, PA (fixed, tilting or full-motion), stud-anchored with cable concealment, at a flat rate starting from $89.",
       },
       {
         name: "TV Mounting on Drywall",
@@ -1063,21 +1066,21 @@ export const serviceDetails = [
   {
     slug: "furniture-assembly",
     heading: "Home & Commercial Furniture Assembly Services in Pittsburgh",
-    body: "Handyman furniture assembly: IKEA, outdoor sets and office furniture.",
+    body: "IKEA and flat-pack, patio sets and office furniture, built and leveled.",
     subFeatures: ["IKEA PAX Wardrobes", "Office Furniture Assembly Service", "Outdoor & Patio Furniture Assembly"],
     cta: "See furniture assembly",
   },
   {
     slug: "handyman-repairs",
     heading: "Local Handyman & Home Repairs in Pittsburgh",
-    body: "Handyman for small jobs near you: drywall, fixtures, cabinet repairs.",
+    body: "The small jobs on your list: drywall, fixtures, cabinet repairs.",
     subFeatures: ["Drywall Patching", "Minor Plumbing & Electrical Fixtures", "Cabinet & Office Hardware Repair"],
     cta: "See handyman services",
   },
   {
     slug: "tv-mounting",
     heading: "TV Wall Mounting & Shelf Installation in Pittsburgh",
-    body: "TV wall mounting service near you: stud-anchored, with hidden cables.",
+    body: "Stud-anchored and level, with hidden cables.",
     subFeatures: ["TV Mounting on Drywall", "Flat-Screen TV Wall Mounting", "Cable Concealment & Shelves"],
     cta: "See TV mounting",
   },
@@ -1129,7 +1132,7 @@ export const servicePillars = [
     metaDescription:
       "Furniture assembly in Pittsburgh, PA for homes and businesses: IKEA PAX, beds, desks, office chairs. Flat-rate pricing from $59.",
     intro: [
-      `Fixium Craft is a handyman furniture assembly service across ${business.address.city}, ${business.address.state}: assembling office chairs, workstations, and furniture for Pittsburgh businesses, offices, and private homes. IKEA PAX wardrobes, beds, desks, dressers and anything else that comes in a box, built sturdy and level the first time.`,
+      `Fixium Craft puts together furniture in homes and offices across ${business.address.city}, ${business.address.state}. Beds, wardrobes, desks, dressers, office chairs: if it came in a box, we build it, check that it stands level, and set it where you want it.`,
       `We work across Pittsburgh and nearby suburbs. Every quote is flat-rate and upfront, and we clean up all the packaging before we leave.`,
     ],
     taskGroups: [
@@ -1179,9 +1182,9 @@ export const servicePillars = [
           "Yes. We build patio sets, outdoor dining tables, loungers and deck boxes on site, with the same flat-rate pricing as indoor furniture.",
       },
       {
-        question: "Can a handyman assemble all my furniture in one visit?",
+        question: "Can you build everything in one visit?",
         answer:
-          "Yes. Handyman furniture assembly is our core job, so send photos or a list of every piece and we'll quote the whole visit as one flat rate.",
+          "Usually, yes. Send photos or a list of every piece and we'll quote the whole visit as one flat rate. For a very large order we'll tell you if it needs a second day.",
       },
       {
         question: "Can you assemble IKEA PAX wardrobes?",
@@ -1318,6 +1321,330 @@ export const servicePillars = [
     ]
   },
   {
+    slug: "ikea-pax-assembly",
+    // `parent` pages are linked from their parent service page, the services
+    // hub, the footer and the sitemap, but kept out of the top menu.
+    parent: "furniture-assembly",
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "What a PAX Build Includes",
+    title: "IKEA PAX Wardrobe Assembly",
+    navLabel: "IKEA PAX Wardrobe Assembly",
+    navBlurb: "Frames, doors, interiors & wall attachment",
+    icon: "assembly",
+    image: "/images/work/furniture-dresser.jpg",
+    alt: "Assembled white six-drawer dresser: recent bedroom furniture assembly by Fixium Craft",
+    description:
+      "PAX frames built square and level, hinged or sliding doors aligned, KOMPLEMENT interiors fitted. Quoted from your planner printout.",
+    features: [
+      "PAX frames, single or side by side",
+      "Hinged & sliding doors, aligned",
+      "KOMPLEMENT drawers, rails & shelves",
+      "Wall attachment planned for your wall type",
+    ],
+    startingPrice: "From $59",
+    galleryCategories: ["furniture"],
+    galleryHeading: "Recent Furniture Assembly Work",
+    pricingHeading: "How PAX Assembly Is Priced",
+    pricing: [
+      {
+        label: "Furniture assembly",
+        price: "$59",
+        note: "Our general starting price. A PAX wardrobe is quoted by the number of frames, the door type and the interior fittings, so send us your list for the exact figure.",
+      },
+    ],
+    badges: [
+      { icon: "💬", label: "Quote from your IKEA plan" },
+      { icon: "✓", label: "Price confirmed before work" },
+    ],
+    h1: "IKEA PAX Wardrobe Assembly in Pittsburgh, PA",
+    metaTitle: "IKEA PAX Assembly Pittsburgh, PA | Wardrobes | Fixium Craft",
+    metaDescription:
+      "PAX wardrobe installation in Pittsburgh: frames squared and leveled, hinged or sliding doors aligned, interiors fitted. Send your IKEA plan for a flat-rate quote.",
+    intro: [
+      `PAX goes together well when the frame is square, the floor is accounted for and the doors are hung last. Skip one of those and the doors rub or drift open. Fixium Craft builds PAX wardrobes in ${business.address.city} houses and apartments, from a single frame to a full wall.`,
+      `Send your IKEA planner printout or article list, plus a photo of the wall. We'll check it and reply with one flat-rate price.`,
+      `We are independent and not affiliated with IKEA. You order the wardrobe, we build it.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Frames",
+        items: [
+          "Frames assembled, squared and leveled",
+          "Side-by-side frames joined in line",
+          "Attachment to the wall, following IKEA's instructions and your wall type",
+        ],
+      },
+      {
+        heading: "Doors",
+        items: [
+          "Hinged doors hung and adjusted so the gaps are even",
+          "Sliding door rails and panels fitted",
+          "Soft-close parts fitted when they are part of your order",
+        ],
+      },
+      {
+        heading: "Interiors",
+        items: [
+          "KOMPLEMENT drawers, shelves and pull-out trays",
+          "Clothes rails set at the height you want",
+          "Drawers checked so they clear the doors",
+        ],
+      },
+      {
+        heading: "Measure before we come",
+        items: [
+          "Ceiling height at the lowest point of the wall",
+          "Baseboards, radiators, outlets and vents behind the wardrobe",
+          "Stairs and doorways the long boxes have to pass",
+          "Whether the wall is drywall, plaster or brick",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does PAX assembly cost?",
+        answer:
+          "It depends on how many frames you have, whether the doors are hinged or sliding, and how many drawers and shelves go inside. Send your IKEA plan and we'll give you one flat-rate price before you book.",
+      },
+      {
+        question: "How long does a PAX wardrobe take to build?",
+        answer:
+          "Plan on several hours. A wide wardrobe with sliding doors and lots of drawers takes much longer than a single frame with hinged doors. We give you a time estimate with the quote.",
+      },
+      {
+        question: "Does a PAX wardrobe have to be attached to the wall?",
+        answer:
+          "Yes, IKEA's instructions call for it, because a tall wardrobe can tip. If you rent, check with your landlord before the appointment.",
+      },
+      {
+        question: "My floor is not level. Is that a problem?",
+        answer:
+          "It is common in older Pittsburgh houses. We level the frames as part of the build. If the slope is noticeable, mention it when you send your photos so we can plan for it.",
+      },
+      {
+        question: "Can you finish a PAX that someone else started?",
+        answer:
+          "Often, yes. Send photos of where it stands now and the parts that are left, and we'll tell you what it needs.",
+      },
+      {
+        question: "Can you take a PAX apart and rebuild it in a new home?",
+        answer:
+          "Yes, we handle disassembly and reassembly for moves. Tell us both addresses and send a photo of the wardrobe.",
+      },
+    ],
+  },
+  {
+    slug: "office-furniture-assembly",
+    parent: "furniture-assembly",
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "Office Furniture We Assemble",
+    title: "Office Furniture Assembly",
+    navLabel: "Office Furniture Assembly",
+    navBlurb: "Desks, chairs, cubicles & conference tables",
+    icon: "assembly",
+    image: "/images/work/furniture-desk.jpg",
+    alt: "Assembled industrial-style desk with six drawers and open shelves",
+    description:
+      "Desks, chairs, cubicles, conference tables and reception desks for offices, clinics and home offices, quoted as one job.",
+    features: [
+      "Standing desks & workstations",
+      "Office chairs, one or in bulk",
+      "Cubicles & partitions",
+      "Conference tables & reception desks",
+    ],
+    startingPrice: "From $59",
+    galleryCategories: ["furniture"],
+    galleryHeading: "Recent Furniture Assembly Work",
+    pricingHeading: "How Office Assembly Is Priced",
+    pricing: [
+      {
+        label: "Commercial & office furniture assembly",
+        price: "$59",
+        note: "Starting price. For several pieces, send the full list and we'll quote the whole job as one flat rate.",
+      },
+    ],
+    badges: [
+      { icon: "✓", label: "One quote for the whole list" },
+      { icon: "🧹", label: "Packaging cleaned up" },
+    ],
+    h1: "Office Furniture Assembly in Pittsburgh, PA",
+    metaTitle: "Office Furniture Assembly Pittsburgh, PA | Fixium Craft",
+    metaDescription:
+      "Office furniture assembly in Pittsburgh: desks, chairs, cubicles, conference tables and reception desks. One flat-rate quote for the whole list, from $59.",
+    intro: [
+      `New hires start Monday and the desks are still in boxes? Fixium Craft assembles office furniture across ${business.address.city}, from one standing desk in a spare bedroom to a full set of workstations.`,
+      `Send your order list or a photo of the boxes, the floor you are on and when the space is free. You get one flat-rate price for the whole job.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Desks & workstations",
+        items: [
+          "Sit-stand desks, including the frame and controls",
+          "Straight, L-shaped and drawer desks",
+          "Filing cabinets, shelving and storage",
+        ],
+      },
+      {
+        heading: "Seating",
+        items: [
+          "Task chairs and executive chairs",
+          "Bulk chair orders",
+          "Waiting room seating for offices and clinics",
+        ],
+      },
+      {
+        heading: "Shared spaces",
+        items: [
+          "Conference and meeting tables",
+          "Reception desks",
+          "Cubicles and partition systems",
+        ],
+      },
+      {
+        heading: "To quote it right, tell us",
+        items: [
+          "How many of each item, with product links if you have them",
+          "Freight elevator, loading dock or stairs",
+          "Any building rules about hours or access",
+          "A floor plan, if desks need to go in set places",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does office furniture assembly cost?",
+        answer:
+          "It starts at $59. The number of pieces, the type of furniture and the access to the building decide the rest. Send your list and we'll quote it as one flat rate.",
+      },
+      {
+        question: "Can you come outside business hours?",
+        answer:
+          "We take appointments from 7 AM to 11 PM, so early morning and evening visits are possible. Tell us what suits your office.",
+      },
+      {
+        question: "Do you work in home offices too?",
+        answer:
+          "Yes. A single desk and chair at home is a normal job for us.",
+      },
+      {
+        question: "What happens to the boxes?",
+        answer:
+          "We clean up the packaging when the job is done. For a large order, tell us whether your building has a recycling area we can use.",
+      },
+      {
+        question: "Can you take office furniture apart for a move?",
+        answer:
+          "Yes, we do disassembly and reassembly for moves. Send photos of what is there and both addresses.",
+      },
+    ],
+  },
+  {
+    slug: "outdoor-furniture-assembly",
+    parent: "furniture-assembly",
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "Outdoor Items We Assemble",
+    title: "Outdoor Furniture & Grill Assembly",
+    navLabel: "Outdoor Furniture & Grill Assembly",
+    navBlurb: "Patio sets, grills, trampolines & deck boxes",
+    icon: "assembly",
+    image: "/images/work/furniture-patio-set.jpg",
+    alt: "Assembled wicker outdoor sectional with ottomans and coffee tables on a patio",
+    description:
+      "Patio sets, grills, trampolines and deck boxes built where you will use them, with the packaging cleaned up.",
+    features: [
+      "Patio sets & sectionals",
+      "Gas grills",
+      "Trampolines with safety nets",
+      "Deck boxes, loungers & dining tables",
+    ],
+    startingPrice: "From $59",
+    galleryCategories: ["furniture"],
+    galleryItemIds: ["patio-1", "grill-1", "trampoline-1"],
+    galleryHeading: "Recent Outdoor Assembly Work",
+    pricingHeading: "How Outdoor Assembly Is Priced",
+    pricing: [
+      {
+        label: "Furniture assembly",
+        price: "$59",
+        note: "Starting price. Large sets, grills and trampolines are quoted by model, so send a product link or a photo of the box.",
+      },
+    ],
+    badges: [
+      { icon: "💬", label: "Quote from a product link" },
+      { icon: "🧹", label: "Packaging cleaned up" },
+    ],
+    h1: "Patio Furniture & Grill Assembly in Pittsburgh, PA",
+    metaTitle: "Patio Furniture & Grill Assembly Pittsburgh | Fixium Craft",
+    metaDescription:
+      "Patio furniture, gas grill and trampoline assembly in Pittsburgh, PA. Built on your deck or in your yard, packaging cleaned up. Flat-rate quotes from $59.",
+    intro: [
+      `A patio sectional can arrive as six boxes and two hundred bolts. Fixium Craft puts together outdoor furniture, grills and trampolines at homes in ${business.address.city} and nearby suburbs.`,
+      `Text us the product link and a photo of the spot where it will stand. We'll reply with a flat-rate price.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Patio furniture",
+        items: [
+          "Wicker and metal sectionals, sofas and chairs",
+          "Outdoor dining tables and chairs",
+          "Loungers and deck boxes",
+        ],
+      },
+      {
+        heading: "Grills",
+        items: [
+          "Gas grill cart, burners, shelves and lid",
+          "Set in place on your deck or patio",
+          "Natural-gas lines are not included: that needs a licensed plumber",
+        ],
+      },
+      {
+        heading: "Trampolines",
+        items: [
+          "Frame, springs, mat and padding",
+          "Safety net and poles",
+          "Best on level ground, with clear space all around",
+        ],
+      },
+      {
+        heading: "Before we arrive",
+        items: [
+          "Check that every box has been delivered",
+          "Clear the deck or the patch of yard",
+          "Tell us about stairs, gates or a steep driveway",
+          "Have a backup day in mind in case of heavy rain",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does patio furniture assembly cost?",
+        answer:
+          "Assembly starts at $59. A full sectional or dining set costs more than a single chair, so send the product link and we'll give you a flat-rate price.",
+      },
+      {
+        question: "Do you assemble gas grills?",
+        answer:
+          "Yes, we build the grill and set it in place. We don't run or connect natural-gas lines; a licensed plumber should do that.",
+      },
+      {
+        question: "Can you put together a trampoline?",
+        answer:
+          "Yes, including the safety net. Send the model and a photo of the yard so we can check that the ground is level enough.",
+      },
+      {
+        question: "What if it rains on the day?",
+        answer:
+          "If the weather makes the job unsafe or messy, we'll move it to another day with you.",
+      },
+      {
+        question: "Can you build indoor furniture on the same visit?",
+        answer:
+          "Yes. Add it to the list and we'll quote everything together.",
+      },
+    ],
+  },
+  {
     slug: "handyman-repairs",
     providerType: "HomeAndConstructionBusiness",
     includedHeading: "Local Handyman & Small Home Repairs in Pittsburgh, PA",
@@ -1353,7 +1680,7 @@ export const servicePillars = [
     metaDescription:
       "Pittsburgh handyman for drywall patching, cabinet repair, minor plumbing & electrical fixtures, and home upkeep. Flat-rate quotes.",
     intro: [
-      `Fixium Craft is a local handyman for small jobs near you in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like drywall patching, cabinet repair, minor plumbing and electrical fixtures, and general home upkeep.`,
+      `Fixium Craft is a local handyman for small jobs in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like drywall patching, cabinet repair, minor plumbing and electrical fixtures, and general home upkeep.`,
       `Send photos of everything on your list and we'll quote it as one flat-rate visit. We work across Pittsburgh and nearby suburbs.`,
     ],
     taskGroups: [
@@ -1394,14 +1721,14 @@ export const servicePillars = [
     ],
     faqs: [
       {
-        question: "Is there a handyman for small jobs near me?",
+        question: "Do you take very small jobs?",
         answer:
-          "Yes. We're a Pittsburgh handyman who takes the small jobs other companies skip: a wall patch, a cabinet door, a faucet swap. Visits start at $49 flat-rate.",
+          "Yes: a wall patch, a cabinet door, a faucet swap. Visits start at $49 flat-rate.",
       },
       {
-        question: "Is there a handyman near me in Pittsburgh, PA?",
+        question: "Which areas do you cover, and when?",
         answer:
-          "Yes. We serve the city and nearby neighborhoods, 7 AM to 11 PM. Send your ZIP code and we'll confirm availability.",
+          "We work across Pittsburgh and nearby neighborhoods, 7 AM to 11 PM. Send your ZIP code and we'll confirm availability.",
       },
       {
         question: "What counts as a small handyman job?",
@@ -1427,6 +1754,120 @@ export const servicePillars = [
         question: "Do I need to buy parts or materials myself?",
         answer:
           "Our technicians bring their own tools. For small jobs we can often supply common parts; for specific fixtures you want installed, send us the details in your photo or text and we'll confirm what's needed in your quote.",
+      },
+    ],
+  },
+  {
+    slug: "drywall-repair",
+    // Own URL for the "drywall repair Pittsburgh" search. Same scope and price
+    // as the drywall work already listed on /services/handyman-repairs.
+    providerType: "HomeAndConstructionBusiness",
+    includedHeading: "Drywall Repairs We Handle",
+    title: "Drywall Repair",
+    navLabel: "Drywall Repair",
+    navBlurb: "Small holes, dents, nail pops & touch-ups",
+    icon: "repairs",
+    // No drywall job photo yet: swap in a real one when available.
+    image: "/images/work/repair-cabinet-after.jpg",
+    alt: "Repaired under-sink cabinet floor: a recent Fixium Craft home repair in Pittsburgh, PA",
+    description:
+      "Patching for doorknob holes, dents, anchor holes and nail pops, sanded smooth and touched up. Quoted from a photo before we start.",
+    features: [
+      "Doorknob holes, dents & dings",
+      "Anchor, screw & nail holes",
+      "Sanding, priming & touch-ups",
+      "Several patches in one booking",
+    ],
+    startingPrice: "From $49",
+    galleryCategories: ["handyman"],
+    galleryHeading: "Recent Handyman & Repair Work",
+    pricingHeading: "How Drywall Repair Is Priced",
+    pricing: [
+      {
+        label: "Small drywall repairs",
+        price: "$49",
+        note: "Minor home repairs start here. The exact price depends on the size and number of holes, the wall texture and the paint.",
+      },
+    ],
+    badges: [
+      { icon: "💬", label: "Photo quotes by text" },
+      { icon: "✓", label: "Price confirmed before work" },
+    ],
+    h1: "Drywall Repair in Pittsburgh, PA",
+    metaTitle: "Drywall Repair Pittsburgh, PA | Small Holes | Fixium Craft",
+    metaDescription:
+      "Hole in the wall? Small drywall repair in Pittsburgh: doorknob holes, dents, anchor holes and nail pops. Text a photo for a flat-rate quote, from $49.",
+    intro: [
+      `A doorknob went through the wall, the old TV mount left four big holes, or you are moving out and the walls need to look right again. Fixium Craft patches small drywall damage in ${business.address.city} homes, apartments and offices, starting at $49.`,
+      `Text us a photo of the damage with something next to it for scale, like a coin or your hand. We'll reply with a flat-rate price before you book.`,
+    ],
+    taskGroups: [
+      {
+        heading: "Holes & dents",
+        items: [
+          "Doorknob holes and furniture dents",
+          "Holes left by wall anchors, shelves and TV mounts",
+          "Nail and screw holes, including move-out patching",
+          "Nail pops and small surface cracks",
+        ],
+      },
+      {
+        heading: "Finishing the patch",
+        items: [
+          "Thin coats of compound, feathered past the edges",
+          "Sanding until the patch sits flush with the wall",
+          "Primer, so the patch does not show as a dull spot",
+          "Paint touch-up, best with your leftover paint",
+        ],
+      },
+      {
+        heading: "What to send us",
+        items: [
+          "One close-up and one photo of the whole wall",
+          "The rough size of each hole",
+          "Whether the wall is smooth or textured",
+          "Whether you have the original paint",
+        ],
+      },
+      {
+        heading: "Good to know first",
+        items: [
+          "Damp, stained or soft drywall: the leak has to be fixed first",
+          "Suspected mold or lead paint: call a certified specialist",
+          "Full walls, ceilings or new drywall: send a photo and we'll tell you if it is a fit",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to patch a hole in drywall?",
+        answer:
+          "Our small repairs start at $49. The size and number of holes, the wall texture and the paint decide the final price. Send a photo and you get a flat-rate quote before booking.",
+      },
+      {
+        question: "Can a drywall patch be finished in one visit?",
+        answer:
+          "Nail holes and small dents often can. Larger patches need several coats of compound that dry in between, so they may need a second visit. We tell you which one to expect when we quote.",
+      },
+      {
+        question: "Will I be able to see the patch afterwards?",
+        answer:
+          "The patch itself is feathered, sanded and primed so it sits flush. Paint is the harder part: walls fade, so even the right color can look slightly different. If you want no visible difference, painting the wall corner to corner is the safest option.",
+      },
+      {
+        question: "Do you have the paint, or should I?",
+        answer:
+          "Leftover paint from the same wall gives the best match. If you don't have any, send us the brand and color name if you know them, and we'll go over the options in your quote.",
+      },
+      {
+        question: "My house has plaster walls. Can you patch those?",
+        answer:
+          "Many older Pittsburgh homes have plaster instead of drywall, and it is repaired differently. Send a photo and we'll tell you whether it is a job for us.",
+      },
+      {
+        question: "Can you fix other things in the same visit?",
+        answer:
+          "Yes. Add the sticking door, loose cabinet hinge or curtain rod to your list, and we'll quote everything together.",
       },
     ],
   },
@@ -1468,7 +1909,7 @@ export const servicePillars = [
     metaDescription:
       "TV wall mounting in Pittsburgh, PA: stud-anchored, level, with hidden cables and shelf installation. Flat-rate from $89. Free quote.",
     intro: [
-      `Looking for a TV wall mounting service near you in ${business.address.city}, ${business.address.state}? Fixium Craft mounts TVs on fixed, tilting and full-motion brackets, anchored into studs and hung level the first time, with cables concealed for a clean finish.`,
+      `Fixium Craft mounts TVs in ${business.address.city}, ${business.address.state} on fixed, tilting and full-motion brackets, anchored into studs and hung level the first time, with cables concealed for a clean finish.`,
       `We work across Pittsburgh and nearby suburbs. Every quote is flat-rate and upfront before we start.`,
     ],
     taskGroups: [
@@ -1499,9 +1940,9 @@ export const servicePillars = [
           "TV mounting starts at $89, flat-rate, stud-anchored and level, with cable concealment available. You get your exact quote by text before we start.",
       },
       {
-        question: "Is there a TV wall mounting service near me in Pittsburgh?",
+        question: "How soon can you mount my TV?",
         answer:
-          "Yes. We're a local TV wall mounting service covering Pittsburgh and nearby neighborhoods, with same-day and next-day slots usually available.",
+          "Same-day and next-day slots are usually available across Pittsburgh and nearby neighborhoods. Text us your ZIP code and we'll confirm the soonest opening.",
       },
       {
         question: "Can you do TV mounting on drywall?",
