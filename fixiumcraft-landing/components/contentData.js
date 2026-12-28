@@ -490,7 +490,7 @@ export const servicesSection = {
   // Shown as a small label above the four service <h2>s (not a heading itself).
   heading: "Our Home Services in Pittsburgh, PA",
   // Button-style label at the bottom of every (fully clickable) service card.
-  cardCta: "View Rates & Details",
+  cardCta: "Get a Quote",
   subheading:
     "Pick a service to see what's included, common questions, and how to book.",
 };
