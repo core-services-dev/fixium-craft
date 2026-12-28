@@ -1097,21 +1097,20 @@ export const servicePillars = [
   {
     slug: "furniture-assembly",
     providerType: "HomeAndConstructionBusiness",
-    includedHeading: "Home & Commercial Furniture Assembly in Pittsburgh",
-    title: "Furniture Assembly (Home & Business)",
-    navLabel: "Furniture Assembly (Home & Business)",
-    navBlurb: "IKEA & PAX at home, office chairs & desks for business",
+    includedHeading: "Furniture We Assemble",
+    title: "Furniture Assembly",
+    navLabel: "Furniture Assembly",
+    navBlurb: "Beds, dressers, tables & bookcases, any brand",
     icon: "assembly",
     image: "/images/work/furniture-desk.jpg",
     alt: "Assembled desk with drawers and shelves: furniture assembly in Pittsburgh, PA",
     description:
-      "Residential and commercial furniture assembly: IKEA PAX wardrobes, beds and dressers at home, office chairs, standing desks and reception desks for business.",
+      "Beds, dressers, tables, bookcases and TV stands from any flat-pack brand, built level and set in place.",
     features: [
-      "IKEA PAX wardrobes, beds, dressers & dining sets",
-      "Patio & outdoor furniture",
-      "Office chairs, standing desks & workstations",
-      "Cubicles, conference tables & reception desks",
-      "Waiting room seating",
+      "Beds, bunk beds & headboards",
+      "Dressers, nightstands & bookcases",
+      "Dining sets, tables & chairs",
+      "Wayfair, Amazon, Target & other brands",
     ],
     startingPrice: "From $59",
     galleryCategories: ["furniture"],
@@ -1120,42 +1119,38 @@ export const servicePillars = [
     brands: ["IKEA", "Wayfair", "Target", "Amazon", "Ashley", "Costco", "and any other flat-pack brand"],
     pricingHeading: "Clear starting prices",
     pricing: [
-      { label: "Residential furniture assembly", price: "$59", note: "IKEA PAX wardrobes, beds, dressers, dining & patio sets" },
-      { label: "Commercial & office furniture assembly", price: "$59", note: "Office chairs, standing desks, cubicles, conference tables & reception desks" },
+      { label: "Residential furniture assembly", price: "$59", note: "Beds, dressers, bookcases, tables and TV stands" },
+      { label: "Commercial & office furniture assembly", price: "$59", note: "Quoted from your item list, as one flat rate" },
     ],
     badges: [
       { icon: "⚡", label: "Same-day & next-day slots" },
       { icon: "🧹", label: "Packaging cleaned up" },
     ],
-    h1: "Furniture Assembly for Homes & Businesses in Pittsburgh",
-    metaTitle: "Furniture Assembly Pittsburgh, PA | Home & Office | Fixium Craft",
+    h1: "Furniture Assembly in Pittsburgh, PA",
+    metaTitle: "Furniture Assembly Pittsburgh, PA | From $59 | Fixium Craft",
     metaDescription:
-      "Furniture assembly in Pittsburgh, PA for homes and businesses: IKEA PAX, beds, desks, office chairs. Flat-rate pricing from $59.",
+      "Furniture assembly in Pittsburgh, PA: beds, dressers, tables, bookcases and TV stands from Wayfair, Amazon, Target and more. Flat-rate pricing from $59.",
     intro: [
-      `Fixium Craft puts together furniture in homes and offices across ${business.address.city}, ${business.address.state}. Beds, wardrobes, desks, dressers, office chairs: if it came in a box, we build it, check that it stands level, and set it where you want it.`,
+      `Fixium Craft puts together furniture in homes across ${business.address.city}, ${business.address.state}. Beds, dressers, tables, bookcases: if it came in a box, we build it, check that it stands level, and set it where you want it.`,
       `We work across Pittsburgh and nearby suburbs. Every quote is flat-rate and upfront, and we clean up all the packaging before we leave.`,
     ],
     taskGroups: [
       {
-        heading: "Residential furniture assembly",
+        heading: "Bedroom, living & dining rooms",
         items: [
-          "IKEA PAX wardrobes & closet systems, sliding and hinged doors",
           "Bed frames, platform beds, bunk beds & headboards",
           "Dressers, nightstands, bookcases & TV stands",
           "Dining sets, tables & chairs",
-          "Outdoor furniture assembly: patio sets, outdoor dining tables, loungers & deck boxes",
           "Wayfair, Amazon, Target, Ashley & any other flat-pack brand",
         ],
       },
       {
-        heading: "Office furniture assembly service (commercial & B2B)",
+        heading: "Included in every job",
         items: [
-          "Office chairs and task seating, in bulk or one at a time",
-          "Standing desks, sit-stand frames & workstations",
-          "Cubicles and partition systems",
-          "Conference tables & meeting room furniture",
-          "Waiting room seating for offices and clinics",
-          "Reception desks",
+          "Unpacking and checking the parts against the manual",
+          "Building each piece square and level",
+          "Doors and drawers adjusted so they open smoothly",
+          "Packaging cleaned up before we leave",
         ],
       },
       {
@@ -1172,24 +1167,9 @@ export const servicePillars = [
           "Furniture assembly starts at $59, with a flat-rate quote based on the pieces and photos you send us. No hourly surprises.",
       },
       {
-        question: "Do you offer an office furniture assembly service?",
-        answer:
-          "Yes. Our office furniture assembly service covers office chairs, standing desks, cubicles, conference tables, waiting room seating and reception desks for Pittsburgh businesses and offices. Send a list or a photo and we'll quote the whole job as one flat rate.",
-      },
-      {
-        question: "Do you assemble outdoor furniture?",
-        answer:
-          "Yes. We build patio sets, outdoor dining tables, loungers and deck boxes on site, with the same flat-rate pricing as indoor furniture.",
-      },
-      {
         question: "Can you build everything in one visit?",
         answer:
           "Usually, yes. Send photos or a list of every piece and we'll quote the whole visit as one flat rate. For a very large order we'll tell you if it needs a second day.",
-      },
-      {
-        question: "Can you assemble IKEA PAX wardrobes?",
-        answer:
-          "Yes. We assemble PAX wardrobes and closet systems, including compatible sliding or hinged doors and interior organizers. We plan wall attachment according to the product instructions and wall type.",
       },
       {
         question: "Do you anchor tall furniture to the wall?",
@@ -1202,9 +1182,9 @@ export const servicePillars = [
           "Yes. Post-job clean-up is included, packaging and all. Haul-away of old furniture is available too; just let us know when you request your quote.",
       },
       {
-        question: "Do you assemble furniture from stores other than IKEA?",
+        question: "Which brands do you assemble?",
         answer:
-          "Yes. We build IKEA, Wayfair, Amazon, Target, Ashley and pretty much any flat-pack or ready-to-assemble furniture. If it comes in a box, we can build it.",
+          "We build Wayfair, Amazon, Target, Ashley, IKEA and pretty much any flat-pack or ready-to-assemble furniture. If it comes in a box, we can build it.",
       },
     ],
   },
@@ -1214,13 +1194,12 @@ export const servicePillars = [
     "includedHeading": "IKEA Furniture We Can Help Assemble",
     "title": "IKEA Furniture Assembly",
     "navLabel": "IKEA Assembly",
-    "navBlurb": "PAX wardrobes, MALM beds, BILLY bookcases and more",
+    "navBlurb": "MALM beds, BILLY bookcases, KALLAX & desks",
     "icon": "assembly",
     "image": "/images/work/furniture-dresser.jpg",
     "alt": "Completed six-drawer dresser assembled by Fixium Craft",
-    "description": "Independent IKEA assembly in Pittsburgh: wardrobes, beds, storage and desks, with a quote based on your exact products and installation needs.",
+    "description": "Independent IKEA assembly in Pittsburgh: beds, dressers, storage and desks, with a quote based on your exact products and installation needs.",
     "features": [
-      "PAX wardrobe frames, doors & KOMPLEMENT organizers",
       "MALM and other beds and dressers",
       "BILLY bookcases, KALLAX storage and desks",
       "Multi-piece orders and room-by-room assembly"
@@ -1249,23 +1228,14 @@ export const servicePillars = [
       }
     ],
     "h1": "IKEA Furniture Assembly in Pittsburgh, PA",
-    "metaTitle": "IKEA Assembly Pittsburgh, PA | PAX, Beds & Storage | Fixium Craft",
-    "metaDescription": "Need help assembling IKEA furniture in Pittsburgh? PAX wardrobes, MALM beds, BILLY bookcases and KALLAX storage. Send your item list for an upfront quote.",
+    "metaTitle": "IKEA Assembly Pittsburgh, PA | Beds & Storage | Fixium Craft",
+    "metaDescription": "Need help assembling IKEA furniture in Pittsburgh? MALM beds and dressers, BILLY bookcases, KALLAX storage and desks. Send your item list for an upfront quote.",
     "intro": [
       "Ordered IKEA furniture and need it built in your Pittsburgh home or apartment? Fixium Craft offers independent assembly for individual pieces and multi-item orders. Send the IKEA article numbers, product links or your order list and we will confirm the scope and flat-rate quote before booking.",
-      "For a PAX wardrobe, share the planned frame configuration, door style, interior fittings and ceiling height. For a bed, include its size and storage drawers; for a bookcase or dresser, tell us about the wall and any landlord restrictions. These details help avoid surprises on assembly day.",
+      "For a bed, include its size and storage drawers; for a bookcase or dresser, tell us about the wall and any landlord restrictions. These details help avoid surprises on assembly day.",
       "We are not affiliated with IKEA. Furniture purchases and deliveries are arranged separately; we assemble the products you provide."
     ],
     "taskGroups": [
-      {
-        "heading": "Wardrobes & closet systems",
-        "items": [
-          "PAX frames with compatible hinged or sliding doors",
-          "KOMPLEMENT drawers, rails and shelves",
-          "Check room dimensions, clearance and wall attachment requirements before booking",
-          "Align doors and check that drawers move smoothly"
-        ]
-      },
       {
         "heading": "Bedroom & living room furniture",
         "items": [
@@ -1294,10 +1264,6 @@ export const servicePillars = [
       }
     ],
     "faqs": [
-      {
-        "question": "Do you assemble IKEA PAX wardrobes in Pittsburgh?",
-        "answer": "Yes. Send your PAX configuration or item list, including the frames, doors and organizers, and the room height. We will review clearance and attachment requirements and quote the assembly."
-      },
       {
         "question": "How much does IKEA assembly cost?",
         "answer": "Our general furniture assembly starts at $59. IKEA pricing depends on the number and complexity of the pieces, access and any required wall attachment. A complete PAX system is quoted separately; the starting price is not a PAX quote."
@@ -1359,7 +1325,7 @@ export const servicePillars = [
     h1: "IKEA PAX Wardrobe Assembly in Pittsburgh, PA",
     metaTitle: "IKEA PAX Assembly Pittsburgh, PA | Wardrobes | Fixium Craft",
     metaDescription:
-      "PAX wardrobe installation in Pittsburgh: frames squared and leveled, hinged or sliding doors aligned, interiors fitted. Send your IKEA plan for a flat-rate quote.",
+      "PAX wardrobe installation in Pittsburgh: frames leveled, hinged or sliding doors aligned, interiors fitted. Send your IKEA plan for a flat-rate quote.",
     intro: [
       `PAX goes together well when the frame is square, the floor is accounted for and the doors are hung last. Skip one of those and the doors rub or drift open. Fixium Craft builds PAX wardrobes in ${business.address.city} houses and apartments, from a single frame to a full wall.`,
       `Send your IKEA planner printout or article list, plus a photo of the wall. We'll check it and reply with one flat-rate price.`,
@@ -1650,14 +1616,14 @@ export const servicePillars = [
     includedHeading: "Local Handyman & Small Home Repairs in Pittsburgh, PA",
     title: "General Handyman & Home Repairs",
     navLabel: "General Handyman & Home Repairs",
-    navBlurb: "Drywall, cabinets, fixtures & home upkeep",
+    navBlurb: "Cabinets, doors, fixtures & home upkeep",
     icon: "repairs",
     image: "/images/work/install-window-ac.jpg",
     alt: "Window AC unit installed and sealed: handyman and home repair in Pittsburgh, PA",
     description:
-      "Drywall patching, minor plumbing and electrical fixtures, cabinet repair, office hardware maintenance, and the small fixes that keep getting pushed back.",
+      "Sticking doors, cabinet repair, minor plumbing and electrical fixtures, and the small fixes that keep getting pushed back.",
     features: [
-      "Drywall patching & touch-ups",
+      "Curtain rods, blinds & window AC units",
       "Minor plumbing fixtures",
       "Minor electrical fixtures",
       "Cabinet & door repair",
@@ -1668,7 +1634,7 @@ export const servicePillars = [
     galleryHeading: "Recent Handyman & Repair Work",
     pricingHeading: "Clear starting prices",
     pricing: [
-      { label: "Minor home repairs", price: "$49", note: "Drywall, cabinets, doors and small fixes" },
+      { label: "Minor home repairs", price: "$49", note: "Cabinets, doors, walls and small fixes" },
       { label: "Fixture & appliance installs", price: "$69", note: "Window AC units, fixtures and more" },
     ],
     badges: [
@@ -1678,16 +1644,15 @@ export const servicePillars = [
     h1: "Reliable Handyman & Home Repair Services in Pittsburgh",
     metaTitle: "Handyman & Home Repairs Pittsburgh, PA | Fixium Craft",
     metaDescription:
-      "Pittsburgh handyman for drywall patching, cabinet repair, minor plumbing & electrical fixtures, and home upkeep. Flat-rate quotes.",
+      "Pittsburgh handyman for doors, cabinets, faucets, light fixtures and the rest of your to-do list, in one visit. Flat-rate quotes from $49.",
     intro: [
-      `Fixium Craft is a local handyman for small jobs in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like drywall patching, cabinet repair, minor plumbing and electrical fixtures, and general home upkeep.`,
+      `Fixium Craft is a local handyman for small jobs in ${business.address.city}, ${business.address.state}: the repairs that keep getting pushed back, like a sticking door, a loose cabinet, a dripping faucet or a light fixture that needs swapping.`,
       `Send photos of everything on your list and we'll quote it as one flat-rate visit. We work across Pittsburgh and nearby suburbs.`,
     ],
     taskGroups: [
       {
-        heading: "Drywall patching & wall repair",
+        heading: "Sealing & touch-ups",
         items: [
-          "Drywall patching & small hole repair",
           "Caulking & sealing around tubs, sinks & trim",
           "Touch-ups after repairs and installs",
         ],

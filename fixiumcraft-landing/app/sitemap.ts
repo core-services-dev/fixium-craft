@@ -16,7 +16,6 @@ import { AREAS } from "@/components/areasData";
 // to ignore a lastmod that changes on every build. Update SITE_UPDATED only
 // when site copy actually changes; guides use their own `updated` date.
 const SITE_UPDATED = new Date("2026-11-21");
-const ASSEMBLY_UPDATED = new Date("2026-12-27");
 const SERVICES_UPDATED = new Date("2026-12-28");
 const PILLAR_UPDATED: Record<string, Date> = {
   "furniture-assembly": SERVICES_UPDATED,
@@ -58,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Neighborhood pages: listed only once marked ready in areasData.ts.
     ...AREAS.filter((a) => a.ready).map((a) => ({
       url: `${base}/areas/${a.slug}`,
-      lastModified: a.service === "furniture-assembly" ? ASSEMBLY_UPDATED : now,
+      lastModified: a.service === "furniture-assembly" ? SERVICES_UPDATED : now,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),

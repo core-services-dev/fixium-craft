@@ -1,7 +1,8 @@
 // areasData.ts — neighborhood page data. `ready: false` keeps a page noindex and out of the sitemap
 // (and out of the "Areas we serve" links on service pages) until it is reviewed. To publish a page,
 // set `ready: true`. Only publish a page that has real, specific local detail: never copy one
-// area's text to another.
+// area's text to another. Each page has its own subject (family houses, move-in week, student rentals,
+// steps and stairs, old houses): keep new pages on a subject no other page covers.
 export type AreaSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
 export type Area = {
   slug: string; name: string; ready: boolean;
@@ -10,6 +11,7 @@ export type Area = {
   intro?: string;                 // opening paragraph under the H1
   sections?: AreaSection[];       // body of the page, in order
   faqs?: { question: string; answer: string }[];
+  photo?: { src: string; alt: string; label: string }; // one real job photo, different on every page
   guide?: { slug: string; label: string }; // one related guide linked from the closing CTA
   localFacts: string[];          // fallback bullets for pages without `sections`
   jobs: { title: string; photo?: string; alt?: string }[]; // real completed jobs in this neighborhood
@@ -17,205 +19,113 @@ export type Area = {
 
 export const AREAS: Area[] = [
   {
-    slug: "squirrel-hill-furniture-assembly",
-    name: "Squirrel Hill",
-    ready: true,
-    service: "furniture-assembly",
-    metaTitle: "Furniture Assembly in Squirrel Hill, Pittsburgh | Fixium Craft",
-    description:
-      "IKEA and flat-pack furniture assembly in Squirrel Hill, Pittsburgh. Wardrobes, beds, desks and bookcases from $59. Price confirmed before we start.",
-    h1: "Furniture Assembly in Squirrel Hill, Pittsburgh",
-    intro:
-      "Boxes stacked in the hallway, a new bed frame, a wardrobe you keep meaning to build? Fixium Craft assembles IKEA and other flat-pack furniture in Squirrel Hill homes and apartments, from $59, with the price agreed before we start.",
-    sections: [
-      {
-        heading: "Furniture jobs in a neighborhood of houses and rentals",
-        paragraphs: [
-          "Squirrel Hill has a mix of houses and apartment buildings around the Forbes and Murray Avenue business district. Whether you are furnishing a family home room by room or setting up a rental, we can plan the visit around your delivery and the layout of your rooms.",
-          "What that means for the job:",
-        ],
-        bullets: [
-          "Older houses: measure first. If you are buying a tall wardrobe or a large bed frame for an older home, measure the doorways, stairs and the ceiling height of the room before the boxes arrive. Check the manual for the exact PAX frame and assembly method; ceiling clearance and any anchoring requirements vary with the product.",
-          "Apartments and shared buildings: tell us about access. If your building has a buzzer, an entry code, or a limited loading area, mention it when you book. We will plan the visit around it.",
-          "Moving season: many renters in the neighborhood move at the same times of year. If you have a hard date, book ahead.",
-        ],
-      },
-      {
-        heading: "Where we work",
-        paragraphs: [
-          "We serve Squirrel Hill North and South, including homes near Forbes and Murray. For a multi-room job, send a list sorted by room and tell us whether deliveries are already upstairs. This helps us quote the assembly rather than discovering extra carrying or clearance needs on arrival.",
-        ],
-      },
-      {
-        heading: "What we assemble",
-        bullets: [
-          "IKEA PAX wardrobes, including doors, drawers and rails",
-          "Beds, bed frames and storage beds",
-          "Dressers, nightstands and chests of drawers",
-          "Desks, office chairs and home-office setups",
-          "Bookcases, shelving units and TV stands",
-          "Dining tables, chairs and kitchen carts",
-        ],
-        paragraphs: ["We bring our own tools and build in the room where the furniture will live."],
-      },
-      {
-        heading: "What is included",
-        bullets: [
-          "Unpacking, checking parts against the manual, and building each piece square and level",
-          "Moving the finished piece into place in the room you choose",
-          "Checking wall type and anchoring requirements for tall furniture; confirm any building or landlord restrictions before the visit",
-          "A final check that doors and drawers open and close smoothly",
-          "A tidy workspace when we finish",
-        ],
-        paragraphs: [
-          "Furniture assembly starts from $59. Larger jobs and several pieces at once are quoted up front. Send a photo or the product name through the quote form and we will give you a price before we begin.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "Can you build furniture that did not come from IKEA?",
-        answer:
-          "Yes. We build flat-pack furniture from most retailers and online stores. Send the product name or manual with your quote request.",
-      },
-      {
-        question: "Can you come the same day?",
-        answer:
-          "Same-day and next-day appointments are offered subject to availability. Our hours are 7 AM to 11 PM, by appointment.",
-      },
-      {
-        question: "I live in an apartment with limited parking. Is that a problem?",
-        answer:
-          "Not usually. Tell us about parking and building access when you book and we will plan around it.",
-      },
-      {
-        question: "Will you secure my dresser or bookcase to the wall?",
-        answer:
-          "We can. Tall furniture should be fastened to a stud or with the right anchors for your wall. Our guide to anchoring a dresser or bookcase explains how it works.",
-      },
-    ],
-    guide: { slug: "how-to-anchor-a-dresser-or-bookcase-to-a-wall", label: "How to anchor a dresser or bookcase to a wall" },
-    localFacts: [],
-    jobs: [],
-  },
-  {
-    slug: "shadyside-furniture-assembly",
-    name: "Shadyside",
-    ready: true,
-    service: "furniture-assembly",
-    metaTitle: "Furniture Assembly in Shadyside, Pittsburgh | Fixium Craft",
-    description:
-      "IKEA and flat-pack furniture assembly in Shadyside, Pittsburgh. Beds, PAX wardrobes, desks and bookcases from $59. Flat-rate quote before we start.",
-    h1: "Furniture Assembly in Shadyside, Pittsburgh",
-    intro:
-      "Moving into a Shadyside apartment, or finally unboxing the wardrobe that has been in the hallway for a week? Fixium Craft builds IKEA and other flat-pack furniture for Shadyside homes and offices, from $59, with the price agreed before we start.",
-    sections: [
-      {
-        heading: "Built for how Shadyside homes are laid out",
-        paragraphs: [
-          "Shadyside is a mix of Victorian mansions and modern apartments and condominiums. That mix means the furniture jobs here vary a lot: a single bed in a one-bedroom unit, a full PAX wardrobe, a home-office desk in a spare room, or several rooms at once after a move.",
-          "Two practical points come up in this neighborhood. In Shadyside, plan deliveries and parking in advance, especially if your building uses a shared entrance or residential permit parking. When you book, tell us where we can park, whether there is a building entrance code or buzzer, and whether you have an elevator or stairs to carry boxes up. If your street uses residential permit parking, mention that too so we can plan the visit.",
-        ],
-      },
-      {
-        heading: "What we assemble",
-        bullets: [
-          "IKEA PAX wardrobes, including doors, interior drawers and rails",
-          "Beds, bed frames and storage beds",
-          "Dressers, nightstands and chests of drawers",
-          "Desks, office chairs and home-office setups",
-          "Bookcases, shelving units and TV stands",
-          "Dining tables, chairs and kitchen carts",
-          "Furniture for small offices and studios",
-        ],
-        paragraphs: ["We bring our own tools and build the piece in the room where it will live."],
-      },
-      {
-        heading: "What is included",
-        bullets: [
-          "Unpacking, checking the parts against the manual, and building the piece square and level",
-          "Moving the finished piece into place in the room you choose",
-          "Assessing the wall type and required anti-tip attachments for dressers and bookcases; confirm any building or landlord restrictions before the visit",
-          "A final check that doors and drawers open and close smoothly",
-          "A tidy workspace when we finish",
-        ],
-        paragraphs: [
-          "Furniture assembly starts from $59, and larger or multi-piece jobs are quoted up front. Send us a photo or the product name through the quote form and we will give you a flat-rate price before we begin.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "Do you assemble furniture I bought somewhere other than IKEA?",
-        answer:
-          "Yes. We build flat-pack furniture from most retailers and online stores. If you have the manual or the product name, send it with your quote request.",
-      },
-      {
-        question: "Can you come the same day?",
-        answer:
-          "Same-day and next-day appointments are offered subject to availability. Our hours are 7 AM to 11 PM. Book ahead if you have a deadline, such as a move-in date.",
-      },
-      {
-        question: "What should I have ready before you arrive?",
-        answer:
-          "The boxes opened or accessible, the manuals if you still have them, and a clear spot in the room. If the building has a code, a buzzer, or limited parking, tell us when you book.",
-      },
-      {
-        question: "Will you anchor my dresser or bookcase to the wall?",
-        answer:
-          "We can. Tall furniture should be secured to a wall stud or with the right anchors for your wall type. Tell us what you have and we will quote it with the assembly. Our guide to anchoring a dresser or bookcase explains how it works.",
-      },
-    ],
-    guide: { slug: "how-to-anchor-a-dresser-or-bookcase-to-a-wall", label: "How to anchor a dresser or bookcase to a wall" },
-    localFacts: [],
-    jobs: [],
-  },
-  {
-    "slug": "oakland-furniture-assembly",
-    "name": "Oakland",
+    "slug": "squirrel-hill-furniture-assembly",
+    "name": "Squirrel Hill",
     "ready": true,
     "service": "furniture-assembly",
-    "metaTitle": "Furniture Assembly in Oakland, Pittsburgh | Fixium Craft",
-    "description": "Furniture assembly for Oakland apartments, student rentals and offices in Pittsburgh. Beds, desks, IKEA storage and office chairs. Upfront quotes from $59.",
-    "h1": "Furniture Assembly in Oakland, Pittsburgh",
-    "intro": "Moving into an apartment near Pitt or Carnegie Mellon, furnishing a rental, or setting up a small office? Fixium Craft assembles flat-pack furniture in Oakland. Share your product list, move-in date and building access details for an upfront quote.",
+    "metaTitle": "Furniture Assembly in Squirrel Hill, Pittsburgh | Fixium Craft",
+    "description": "Furnishing a family house in Squirrel Hill? Kids' beds, dressers, desks and backyard sets built room by room in one booking. Flat-rate quotes from $59.",
+    "h1": "Furniture Assembly in Squirrel Hill, Pittsburgh",
+    "intro": "A crib for the second floor, bunk beds for the third, a trampoline for the yard. Furnishing a Squirrel Hill family house means a list, not one box, so we quote the whole list and work through the house room by room.",
+    "photo": {
+      "src": "/images/work/furniture-trampoline.jpg",
+      "alt": "Assembled trampoline with safety net enclosure on a patio",
+      "label": "Trampoline with safety net"
+    },
     "sections": [
       {
-        "heading": "Assembly near Oakland's universities and offices",
+        "heading": "Whole-house jobs, one booking",
         "paragraphs": [
-          "Oakland includes North, Central, West and South Oakland, with university buildings, healthcare facilities, offices and residential streets. We serve homes, apartments and offices by appointment; there is no affiliation with the universities or hospitals.",
-          "For student apartments and shared rentals, choose furniture that will fit the room and leave a work area for assembly. If the elevator or loading area must be reserved, arrange it before the appointment."
+          "Many homes north and south of Forbes Avenue are full-size family houses with three floors. Before we start, we agree which piece goes in which room, so nothing has to be carried upstairs already built.",
+          "Send your list like this: \"2nd floor back room: crib and dresser. 3rd floor: twin-over-full bunk. Yard: swing seat.\" That is enough for one flat-rate price."
         ]
       },
       {
-        "heading": "Student apartments, rentals and office furniture",
+        "heading": "What we build for families",
         "bullets": [
-          "Bed frames, desks and desk chairs for study and home-office space",
-          "Dressers, bookcases, small tables and freestanding storage",
-          "IKEA and other flat-pack furniture for furnished rentals",
-          "Office chairs, desks and conference tables, individually or in batches"
+          "Cribs, toddler beds, bunk beds and loft beds",
+          "Toy storage, kids' desks and changing tables",
+          "Dressers fastened to the wall in children's rooms",
+          "Trampolines and backyard furniture"
         ]
       },
       {
-        "heading": "Plan around move-in and building access",
+        "heading": "Safety in kids' rooms",
         "paragraphs": [
-          "If your items are arriving on different dates, book after the last delivery. Send the item count and product links, plus any elevator reservation, stair access or parking instructions. We will confirm the visit length and price before work.",
-          "General furniture assembly starts at $59. Multiple items and larger installations are quoted separately. Required furniture anchoring is assessed according to the manufacturer instructions and building rules."
+          "Dressers and bookcases can tip when a child climbs an open drawer. We fit the anti-tip hardware that comes with the piece, or hardware suited to your wall, before we call the room finished. For bunk beds and cribs we follow the manual step by step and go over every bolt at the end."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Can you assemble furniture in a student apartment?",
-        "answer": "Yes. Confirm that the boxes are inside the unit, share the building access details, and tell us if the lease restricts wall attachment."
+        "question": "Can you finish several bedrooms in one day?",
+        "answer": "Often, yes. It depends on the number of pieces and how complex they are. We give you a time estimate with the quote and tell you if a second visit makes more sense."
       },
       {
-        "question": "Can several roommates share an appointment?",
-        "answer": "Send one combined list with the room for each item. We can quote the complete visit subject to availability."
+        "question": "Do you assemble cribs?",
+        "answer": "Yes, following the manufacturer's manual. Please keep the manual and all the hardware, and tell us if it is a hand-me-down, because parts are sometimes missing."
       },
       {
-        "question": "Do you assemble office desks and chairs near Oakland?",
-        "answer": "Yes. Send quantities, product links and delivery timing so we can plan the assembly."
+        "question": "Should the kids be home while you work?",
+        "answer": "They can be, just not in the room. There are tools, small screws and heavy panels on the floor until we finish."
+      }
+    ],
+    "guide": {
+      "slug": "how-to-anchor-a-dresser-or-bookcase-to-a-wall",
+      "label": "How to anchor a dresser or bookcase to a wall"
+    },
+    "localFacts": [],
+    "jobs": []
+  },
+  {
+    "slug": "shadyside-furniture-assembly",
+    "name": "Shadyside",
+    "ready": true,
+    "service": "furniture-assembly",
+    "metaTitle": "Furniture Assembly in Shadyside, Pittsburgh | Fixium Craft",
+    "description": "Moving into a Shadyside apartment or condo? We build your bed, dresser and sofa around move-in day, elevator slots and permit parking. Quotes from $59.",
+    "h1": "Furniture Assembly in Shadyside, Pittsburgh",
+    "intro": "You have the keys, the delivery window and a mattress on the floor. We build furniture in Shadyside apartments and condos, and fit the visit around your building's rules and your move-in date.",
+    "photo": {
+      "src": "/images/work/furniture-dresser.jpg",
+      "alt": "Assembled white six-drawer dresser in a bedroom",
+      "label": "Six-drawer dresser"
+    },
+    "sections": [
+      {
+        "heading": "Move-in week, in the right order",
+        "paragraphs": [
+          "Start with the bed, so you have somewhere to sleep. Then the dresser, so clothes leave the boxes. The desk, shelves and TV stand can wait for the same visit or the next one. Tell us your move-in date and what has been delivered, and we'll suggest an order."
+        ]
+      },
+      {
+        "heading": "Parking, buzzers and elevators",
+        "bullets": [
+          "Permit street? Tell us the nearest spot where a visitor can park",
+          "Send the entry code, or meet us at the door if the buzzer is out",
+          "If the elevator has to be booked, get the slot first and we'll match it",
+          "Ask your building about quiet hours if you want an evening visit"
+        ]
+      },
+      {
+        "heading": "Making it fit a smaller apartment",
+        "paragraphs": [
+          "In a one-bedroom there is not much floor to work on. We open one box at a time, build close to where the piece will stand, and flatten the cardboard as we go so you can still walk through. If you are still choosing furniture, compare the assembled size with your bedroom door and hallway before you order."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you come on the day I move in?",
+        "answer": "Yes, if the slot is open and the boxes have arrived. Book as soon as you know the date, especially for the end of the month."
+      },
+      {
+        "question": "My lease says no holes in the wall. What about the dresser?",
+        "answer": "Ask your landlord, because most dressers are meant to be fastened. If the answer is no, tell us before you buy and look for a lower, wider piece that is stable as designed."
+      },
+      {
+        "question": "What do you do with the cardboard?",
+        "answer": "We flatten and clean up the packaging. If your building has a recycling room, point us to it."
       }
     ],
     "guide": {
@@ -226,57 +136,125 @@ export const AREAS: Area[] = [
     "jobs": []
   },
   {
-    "slug": "greenfield-furniture-assembly",
-    "name": "Greenfield",
+    "slug": "oakland-furniture-assembly",
+    "name": "Oakland",
     "ready": true,
     "service": "furniture-assembly",
-    "metaTitle": "Furniture Assembly in Greenfield, Pittsburgh | Fixium Craft",
-    "description": "Local furniture assembly in Greenfield, Pittsburgh. Get help with dressers, beds, desks, shelving and patio furniture. Flat-rate quotes from $59.",
-    "h1": "Furniture Assembly in Greenfield, Pittsburgh",
-    "intro": "Need a new dresser, bed or desk put together in Greenfield? Fixium Craft comes to you for furniture assembly, from a single flat-pack item to several rooms, with an agreed price before work begins.",
+    "metaTitle": "Furniture Assembly in Oakland, Pittsburgh | Fixium Craft",
+    "description": "Furniture assembly for Oakland student apartments and shared rentals. Beds, desks and shelves for one roommate or the whole unit. Upfront quotes from $59.",
+    "h1": "Furniture Assembly in Oakland, Pittsburgh",
+    "intro": "Classes start soon and the bed frame is still in its box? We assemble furniture in student apartments and shared rentals around Pitt and Carnegie Mellon, for one room or a whole unit.",
+    "photo": {
+      "src": "/images/work/furniture-desk.jpg",
+      "alt": "Assembled industrial-style desk with six drawers and open shelves",
+      "label": "Desk with drawers and shelves"
+    },
     "sections": [
       {
-        "heading": "Furniture assembly for Greenfield homes",
+        "heading": "One visit for all the roommates",
         "paragraphs": [
-          "Greenfield is a residential neighborhood next to Squirrel Hill, Hazelwood and Schenley Park. For homes with steps, tight hallways or rooms on different levels, plan which room the furniture will be built in before we arrive.",
-          "If a large item cannot easily pass through a doorway once assembled, the product instructions and box dimensions help us plan where to open and build it."
+          "Put everyone's furniture on one list and mark whose room each piece belongs to. We quote the whole apartment, and you split the bill however you like. It is simpler than four separate bookings.",
+          "We are an independent business, not connected to any university or hospital."
         ]
       },
       {
-        "heading": "Popular jobs for homeowners",
+        "heading": "A typical student room",
         "bullets": [
-          "Bedroom sets, bed frames, dressers and nightstands",
-          "Desks and storage for home offices",
-          "Bookcases and shelving units",
-          "Dining furniture and outdoor patio sets",
-          "IKEA and other ready-to-assemble furniture"
+          "Bed frame with under-bed storage",
+          "Desk and study chair",
+          "Clothes rack or a small dresser",
+          "Bookshelf, and a table for the shared kitchen"
         ]
       },
       {
-        "heading": "Planning an assembly visit",
+        "heading": "Landlords furnishing a rental",
         "paragraphs": [
-          "Send a photo of the packaging or the product link, tell us the destination room, and mention any stairs or difficult parking. If the furniture needs wall attachment, identify the wall material if you know it and share any owner restrictions.",
-          "Furniture assembly begins at $59 for straightforward jobs; the final flat-rate quote depends on the pieces, complexity and any separately agreed work."
+          "Turning a unit over between tenants? Send the order list and the date the unit is empty. We can build the beds, desks and tables before the next tenants arrive, and you can meet us or leave access instructions."
+        ]
+      },
+      {
+        "heading": "Late August and early January",
+        "paragraphs": [
+          "Move-in weeks are the busiest time in this part of the city. Order early, wait until every box has arrived, and book your visit before the rush if you can."
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Can you assemble furniture in an upstairs room?",
-        "answer": "Yes. Tell us about stair and doorway widths and whether the boxes are already in the room. We will confirm any carrying or access requirements in the quote."
+        "question": "I'm not in Pittsburgh yet. Can my parents or roommate book?",
+        "answer": "Yes. We need the address, the product links and someone who can let us in."
       },
       {
-        "question": "Do you assemble patio furniture?",
-        "answer": "Yes. Send the product link and indicate whether the pieces will be built outdoors or in another suitable workspace."
+        "question": "Can you build furniture I bought second-hand?",
+        "answer": "Usually. Send photos of all the parts and the hardware first. Used flat-pack often has missing screws or worn holes, and we'll tell you if it is worth building."
       },
       {
-        "question": "Can you help with IKEA furniture in Greenfield?",
-        "answer": "Yes. Share the article numbers or product links so we can review the specific assembly and attachment instructions."
+        "question": "Can you take my furniture apart when the lease ends?",
+        "answer": "Yes. We take it apart and can put it back together at your next place."
       }
     ],
     "guide": {
       "slug": "how-to-assemble-flat-pack-furniture",
-      "label": "Preparing for flat-pack furniture assembly"
+      "label": "Building it yourself? Flat-pack assembly guide"
+    },
+    "localFacts": [],
+    "jobs": []
+  },
+  {
+    "slug": "greenfield-furniture-assembly",
+    "name": "Greenfield",
+    "ready": true,
+    "service": "furniture-assembly",
+    "metaTitle": "Furniture Assembly in Greenfield, Pittsburgh | Fixium Craft",
+    "description": "Steep steps, narrow stairs, big boxes? Greenfield furniture assembly planned around the way in, plus patio sets for the back deck. Quotes from $59.",
+    "h1": "Furniture Assembly in Greenfield, Pittsburgh",
+    "intro": "Greenfield sits on a hill, and so do its front steps. Before we give you a price, we ask how the boxes get in, because a king bed that fits the bedroom may not fit the turn in the staircase.",
+    "photo": {
+      "src": "/images/work/furniture-patio-set.jpg",
+      "alt": "Assembled wicker outdoor sectional with ottomans and coffee tables on a patio",
+      "label": "Outdoor patio set"
+    },
+    "sections": [
+      {
+        "heading": "Getting it up the steps",
+        "paragraphs": [
+          "Flat-pack is easier here than furniture that comes assembled: the panels go up one at a time and the piece is built in the room. Heavy boxes can be opened by the door and carried up in parts.",
+          "Tell us the number of outside steps, the width of the stairs at the tightest turn, and whether delivery left the boxes on the porch, in the garage or in the room."
+        ]
+      },
+      {
+        "heading": "Decks, porches and small yards",
+        "bullets": [
+          "Patio dining sets and sectionals",
+          "Porch benches, gliders and deck boxes",
+          "Leg levelers adjusted where the ground slopes",
+          "Umbrella bases put together and set in place"
+        ]
+      },
+      {
+        "heading": "Basements and attics",
+        "paragraphs": [
+          "Low ceilings and steep stairs are common in finished basements and attic bedrooms. Measure the lowest point of the ceiling before you order shelving, and choose a bed frame that ships in two or more boxes."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you carry the boxes upstairs?",
+        "answer": "Tell us the weight and the number of boxes when you ask for a quote. We'll confirm what we can carry and include it in the price, so there is no surprise at the door."
+      },
+      {
+        "question": "There is no parking in front of my house. Is that a problem?",
+        "answer": "No. Let us know where the closest legal spot is, so we can plan how to bring the tools up."
+      },
+      {
+        "question": "Can you build patio furniture in cold weather?",
+        "answer": "Yes, on a dry day. We can also build it indoors if the finished piece fits through the door."
+      }
+    ],
+    "guide": {
+      "slug": "how-to-hang-heavy-shelves-and-find-studs",
+      "label": "How to hang heavy shelves and find studs"
     },
     "localFacts": [],
     "jobs": []
@@ -287,47 +265,52 @@ export const AREAS: Area[] = [
     "ready": true,
     "service": "furniture-assembly",
     "metaTitle": "Furniture Assembly in Point Breeze, Pittsburgh | Fixium Craft",
-    "description": "Furniture assembly in Point Breeze, Pittsburgh for houses and apartments. IKEA wardrobes, dressers, dining sets and storage. Get an upfront quote from $59.",
+    "description": "Tall bookcases, cabinets and mantels assembled in Point Breeze's older houses: uneven floors leveled, plaster walls checked first. Quotes from $59.",
     "h1": "Furniture Assembly in Point Breeze, Pittsburgh",
-    "intro": "Setting up a bedroom, dining room or home office in Point Breeze? Fixium Craft assembles flat-pack furniture and helps you plan the job around room dimensions, the wall type and your delivery schedule.",
+    "intro": "Old houses are beautiful and rarely square. In a Point Breeze living room, the sloping floor, the thick baseboard and the plaster wall can be harder than the furniture itself.",
+    "photo": {
+      "src": "/images/work/furniture-fireplace-mantel.jpg",
+      "alt": "Finished electric fireplace mantel with spiral columns, brass studs and a wood-tone top, flames on",
+      "label": "Electric fireplace mantel"
+    },
     "sections": [
       {
-        "heading": "Assembly for Point Breeze's houses and apartments",
+        "heading": "When the floor is not level",
         "paragraphs": [
-          "Point Breeze is an East End neighborhood near Mellon Park and Frick Park with older houses, rowhouses and apartments. Large cabinets, wardrobes and bookcases can be sensitive to uneven floors, baseboards and room clearance.",
-          "Before booking a tall cabinet or wardrobe, measure the ceiling height and width of the intended space, including trim. Tell us about the wall surface, since required attachment hardware varies by wall and product."
+          "A bookcase that stands straight in the showroom can lean in a hundred-year-old living room. We check with a level, shim the base, and only then hang doors or load shelves. Doors that will not line up are usually a floor problem, not a furniture problem."
         ]
       },
       {
-        "heading": "Furniture we can help build",
+        "heading": "Baseboards, radiators and plaster",
         "bullets": [
-          "Wardrobes and freestanding closet storage",
-          "Bookcases, dressers and bedroom furniture",
-          "Dining tables, chairs and kitchen carts",
-          "Desks, office chairs and storage systems",
-          "IKEA, Wayfair and other boxed furniture"
+          "Deep baseboards keep tall pieces away from the wall: measure how far yours sticks out",
+          "Leave space around radiators and floor vents",
+          "Plaster on lath needs different fasteners than drywall, so send a photo of the wall",
+          "Picture rails and crown molding take away from the usable height"
         ]
       },
       {
-        "heading": "A quote tailored to your pieces",
-        "paragraphs": [
-          "For a multi-piece order, send the product links and the planned room layout. We check the listed components, agree on the scope and confirm any wall attachment requirements before starting. Furniture assembly starts at $59; larger wardrobes and multiple items are quoted separately.",
-          "When the work is complete, we check alignment and moving parts, and tidy the assembly area. Furniture that requires anti-tip anchoring should not be used until it is safely secured."
+        "heading": "Pieces that suit these rooms",
+        "bullets": [
+          "Library-style bookcases, single or side by side",
+          "China cabinets, sideboards and dining sets",
+          "Electric fireplaces with a mantel",
+          "Freestanding wardrobes for bedrooms with small closets"
         ]
       }
     ],
     "faqs": [
       {
-        "question": "Can you assemble a tall wardrobe in an older house?",
-        "answer": "Send the specific wardrobe model and room measurements, including ceiling height, and note trim or unusual wall surfaces. We will review clearance and attachment requirements."
+        "question": "Can you fasten a bookcase to a plaster wall?",
+        "answer": "In most cases, yes. We look for solid framing behind the plaster first. If there is nothing to fasten to at that spot, we'll suggest moving the piece or another way to secure it."
       },
       {
-        "question": "Can I request assembly for several different brands?",
-        "answer": "Yes. Send product links or manuals for all pieces; each will be reviewed as part of one quote."
+        "question": "How do I know if a tall cabinet will fit?",
+        "answer": "Measure floor to ceiling in both corners, because they are often different, and take off the height of any molding. Send us both numbers with the product link."
       },
       {
-        "question": "Can you anchor a bookcase or dresser?",
-        "answer": "We assess the product instructions and wall type before fitting appropriate anti-tip hardware. Confirm permission if you rent."
+        "question": "Will you damage the hardwood floor?",
+        "answer": "We build on a blanket or on the flattened cardboard and lift pieces into place instead of dragging them. If you want felt pads under the feet, have them ready and we'll put them on."
       }
     ],
     "guide": {
