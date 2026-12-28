@@ -1214,7 +1214,7 @@ export const servicePillars = [
     "includedHeading": "IKEA Furniture We Can Help Assemble",
     "title": "IKEA Furniture Assembly",
     "navLabel": "IKEA Assembly",
-    "navBlurb": "PAX wardrobes, MALM beds, BILLY bookcases and more",
+    "navBlurb": "MALM beds, BILLY bookcases, KALLAX & desks",
     "icon": "assembly",
     "image": "/images/work/furniture-dresser.jpg",
     "alt": "Completed six-drawer dresser assembled by Fixium Craft",
@@ -1249,8 +1249,8 @@ export const servicePillars = [
       }
     ],
     "h1": "IKEA Furniture Assembly in Pittsburgh, PA",
-    "metaTitle": "IKEA Assembly Pittsburgh, PA | PAX, Beds & Storage | Fixium Craft",
-    "metaDescription": "Need help assembling IKEA furniture in Pittsburgh? PAX wardrobes, MALM beds, BILLY bookcases and KALLAX storage. Send your item list for an upfront quote.",
+    "metaTitle": "IKEA Assembly Pittsburgh, PA | Beds & Storage | Fixium Craft",
+    "metaDescription": "Need help assembling IKEA furniture in Pittsburgh? MALM beds and dressers, BILLY bookcases, KALLAX storage and desks. Send your item list for an upfront quote.",
     "intro": [
       "Ordered IKEA furniture and need it built in your Pittsburgh home or apartment? Fixium Craft offers independent assembly for individual pieces and multi-item orders. Send the IKEA article numbers, product links or your order list and we will confirm the scope and flat-rate quote before booking.",
       "For a PAX wardrobe, share the planned frame configuration, door style, interior fittings and ceiling height. For a bed, include its size and storage drawers; for a bookcase or dresser, tell us about the wall and any landlord restrictions. These details help avoid surprises on assembly day.",
@@ -1359,7 +1359,7 @@ export const servicePillars = [
     h1: "IKEA PAX Wardrobe Assembly in Pittsburgh, PA",
     metaTitle: "IKEA PAX Assembly Pittsburgh, PA | Wardrobes | Fixium Craft",
     metaDescription:
-      "PAX wardrobe installation in Pittsburgh: frames squared and leveled, hinged or sliding doors aligned, interiors fitted. Send your IKEA plan for a flat-rate quote.",
+      "PAX wardrobe installation in Pittsburgh: frames leveled, hinged or sliding doors aligned, interiors fitted. Send your IKEA plan for a flat-rate quote.",
     intro: [
       `PAX goes together well when the frame is square, the floor is accounted for and the doors are hung last. Skip one of those and the doors rub or drift open. Fixium Craft builds PAX wardrobes in ${business.address.city} houses and apartments, from a single frame to a full wall.`,
       `Send your IKEA planner printout or article list, plus a photo of the wall. We'll check it and reply with one flat-rate price.`,
