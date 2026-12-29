@@ -841,7 +841,7 @@ function QuoteForm() {
           </div>
           <h2 className="mt-4 text-xl font-bold text-slate-900">{quoteForm.successMessage}</h2>
           <p className="mt-2 text-slate-600">
-            We&apos;ll reply by {contactLabel === "WhatsApp" ? "WhatsApp" : contactLabel?.toLowerCase()} to{" "}
+            We&apos;ll {contactLabel === "WhatsApp" ? "WhatsApp" : contactLabel?.toLowerCase()} you at{" "}
             <span className="font-semibold text-slate-900">{formData.phone}</span>. Need it sooner?
           </p>
           <a href={business.phoneHref} className={`mt-5 block px-4 py-3.5 text-base ${BTN_PRIMARY}`}>

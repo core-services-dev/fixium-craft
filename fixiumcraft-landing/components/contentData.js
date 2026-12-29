@@ -686,7 +686,7 @@ export const process = {
     },
     {
       step: 2,
-      title: "Get an Instant Quote",
+      title: "Get Your Price",
       description:
         "We text back a firm price based on what you send — no in-home estimate required for most jobs.",
     },
@@ -758,7 +758,7 @@ export function quoteHref(slug) {
 export const quoteForm = {
   heading: "Get Your Flat-Rate Quote",
   subheading: "Tell us what you need. We send back a price, usually within the hour.",
-  discountLine: "10% off for first-time customers, seniors, military and first responders.",
+  discountLine: "10% off for first-time customers, seniors, military and first responders. Pick yours under More options.",
   // Rarely needed extras live in a collapsed panel. The job description and
   // the photo stay visible: they are what the price is based on.
   moreDetailsLabel: "More options",
@@ -811,7 +811,8 @@ export const quoteForm = {
         { value: "doors", label: "Door & Hardware Repair", shortLabel: "Door repair", price: "From $49" },
         { value: "property", label: "Rental / Property Maintenance", shortLabel: "Rental property", price: "One quote per unit" },
         { value: "other", label: "Custom / Other Project", shortLabel: "Something else" },
-      ],
+        // Locks go last: they are not what this form is mainly for.
+      ].sort((a, b) => Number(a.value === "locksmith") - Number(b.value === "locksmith")),
     },
     preferredTime: {
       label: "Best day or time",

@@ -149,4 +149,4 @@ Yes, but it does not always reassemble as tightly. Cam locks, dowels and screw h
 
 ### How much does professional furniture assembly cost in Pittsburgh?
 
-Fixium Craft furniture assembly starts at a flat rate of $59, with the price confirmed before we begin. Call (929) 780-3017 or request an instant quote on our website.
+Fixium Craft furniture assembly starts at a flat rate of $59, with the price confirmed before we begin. Call (929) 780-3017 or request a flat-rate quote on our website.

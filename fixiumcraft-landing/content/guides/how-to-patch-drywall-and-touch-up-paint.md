@@ -148,4 +148,4 @@ Sometimes. If you have the original paint and the wall is fairly new, a small to
 
 ### How much does professional drywall repair cost in Pittsburgh?
 
-Fixium Craft handyman repairs start at a flat rate of $49, with your price confirmed before work begins. Call (929) 780-3017 or request an instant quote online.
+Fixium Craft handyman repairs start at a flat rate of $49, with your price confirmed before work begins. Call (929) 780-3017 or request a flat-rate quote online.

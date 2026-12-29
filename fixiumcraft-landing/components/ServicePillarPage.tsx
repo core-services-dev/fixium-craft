@@ -163,7 +163,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
           </div>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href={quoteHref(page.slug)} className={`${BTN_PRIMARY} sm:px-8`}>
-              Get an Instant Quote
+              Get a Flat-Rate Quote
             </Link>
             <a href={business.smsHref} className={BTN_OUTLINE_LIGHT}>
               Text Photo for Estimate
@@ -388,7 +388,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
           </p>
           <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Link href={quoteHref(page.slug)} className={BTN_PRIMARY}>
-              Get an Instant Quote
+              Get a Flat-Rate Quote
             </Link>
             <a href={business.smsHref} className={BTN_OUTLINE_LIGHT}>
               Text Photo for Estimate
