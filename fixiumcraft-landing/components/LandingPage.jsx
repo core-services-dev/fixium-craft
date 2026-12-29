@@ -662,7 +662,9 @@ function QuoteForm() {
   // The confirmation is much shorter than the form, so without this the
   // visitor ends up far below it and never sees that the request went through.
   useEffect(() => {
-    if (status === "success") document.getElementById("quote")?.scrollIntoView({ block: "start" });
+    if (status !== "success") return;
+    document.getElementById("quote")?.scrollIntoView({ block: "start" });
+    document.getElementById("quote-sent")?.focus({ preventScroll: true });
   }, [status]);
 
   // Fully resets the form back to a blank, ready-for-a-new-request state.
@@ -730,6 +732,14 @@ function QuoteForm() {
     e.preventDefault();
     setDragging(false);
     acceptPhoto((e.dataTransfer.files && e.dataTransfer.files[0]) || null, null);
+  }
+
+  // Back to the top of the homepage, with a blank form for next time.
+  function backHome(e) {
+    e.preventDefault();
+    resetForm();
+    window.history.replaceState(null, "", "/");
+    window.scrollTo({ top: 0 });
   }
 
   async function handleSubmit(e) {
@@ -833,23 +843,43 @@ function QuoteForm() {
   )?.label;
 
   if (status === "success") {
+    const followUp = `${business.whatsappHref.split("?")[0]}?text=${encodeURIComponent(
+      "Hi Fixium Craft, I just sent a quote request on your website."
+    )}`;
     return (
-      <section id="quote" className="scroll-mt-16 bg-slate-100 px-4 py-16 md:py-24">
-        <div role="status" className="surface-card mx-auto max-w-md p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-            <IconCheck className="h-6 w-6" />
+      <section id="quote" className="flex min-h-[80vh] scroll-mt-16 items-center bg-slate-100 px-4 py-12 md:py-20">
+        <div role="status" className="surface-card mx-auto w-full max-w-lg p-7 text-center sm:p-10">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <IconCheck className="h-9 w-9" />
           </div>
-          <h2 className="mt-4 text-xl font-bold text-slate-900">{quoteForm.successMessage}</h2>
-          <p className="mt-2 text-slate-600">
+          <h2 id="quote-sent" tabIndex={-1} className="mt-5 text-balance text-2xl font-bold text-slate-900 outline-none sm:text-3xl">
+            {quoteForm.successMessage}
+          </h2>
+          <p className="mt-3 text-base text-slate-700">
             We&apos;ll {contactLabel === "WhatsApp" ? "WhatsApp" : contactLabel?.toLowerCase()} you at{" "}
-            <span className="font-semibold text-slate-900">{formData.phone}</span>. Need it sooner?
+            <span className="whitespace-nowrap font-semibold text-slate-900">{formData.phone}</span> with your price.
           </p>
-          <a href={business.phoneHref} className={`mt-5 block px-4 py-3.5 text-base ${BTN_PRIMARY}`}>
-            Call {business.phoneDisplay}
-          </a>
-          <button type="button" onClick={resetForm} className="mt-3 px-4 py-3 text-sm font-semibold text-blue-800 underline underline-offset-2">
-            Send another request
-          </button>
+          <p className="mt-2 text-sm text-slate-600">
+            {picked.map((o) => o.shortLabel || o.label).join(", ")}
+            {photoFile ? " · photo attached" : ""}
+          </p>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <a href="#main-content" onClick={backHome} className={`px-4 py-3.5 text-base ${BTN_PRIMARY}`}>
+              Back to Home
+            </a>
+            <a
+              href={followUp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center justify-center gap-2 px-4 py-3.5 text-base ${BTN_OUTLINE_DARK}`}
+            >
+              <IconWhatsapp className="h-5 w-5 text-emerald-700" /> WhatsApp
+            </a>
+          </div>
+          <p className="mt-5 text-sm text-slate-600">
+            In a hurry? Call{" "}
+            <a href={business.phoneHref} className="font-semibold text-blue-800 underline underline-offset-2">{business.phoneDisplay}</a>
+          </p>
         </div>
       </section>
     );
