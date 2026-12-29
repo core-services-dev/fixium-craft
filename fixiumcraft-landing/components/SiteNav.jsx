@@ -154,6 +154,9 @@ export function SiteNav() {
                     <span className="block text-xs text-slate-600">{p.navBlurb}</span>
                   </Link>
                 ))}
+                <Link href="/services" onClick={closeAll} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-blue-800 hover:bg-slate-50">
+                  All services
+                </Link>
               </div>
             )}
           </div>
@@ -211,6 +214,11 @@ export function SiteNav() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/services" onClick={closeAll} className="block rounded-lg px-3 py-3 text-sm font-semibold text-blue-800 hover:bg-slate-50">
+                All services
+              </Link>
+            </li>
           </ul>
           <ul className="mt-3 border-t border-slate-100 pt-2">
             {navSection.links.map((item) => (

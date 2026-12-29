@@ -36,6 +36,9 @@ export function SiteFooterMini() {
           aria-label="Footer"
           className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-sm"
         >
+          <Link href="/services" className="hover:text-white">
+            All Services
+          </Link>
           <Link href="/guides" className="hover:text-white">
             Helpful Guides
           </Link>
