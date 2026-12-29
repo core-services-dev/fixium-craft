@@ -864,7 +864,7 @@ export const quoteForm = {
   // Small trust line directly under the submit button.
   trustLine: "No spam. You approve the price before any work starts.",
   successMessage:
-    "Thanks! We've got your request.",
+    "Thank you! Your request was sent.",
   errorMessage:
     "Something went wrong sending your request. Please call or WhatsApp us instead — we don't want to miss you.",
   // Optional SMS opt-in, unchecked by default. Link targets: /privacy and /terms#sms-messaging.
