@@ -13,7 +13,7 @@ import { useState, useEffect, useRef } from "react";
 import BrandLink from "./BrandLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { business, navSection, servicePillars } from "./contentData";
+import { quoteHref, business, navSection, servicePillars } from "./contentData";
 
 // Sub-pages (with a `parent`) are reached from their parent service page.
 const menuServices = servicePillars.filter((p) => !p.parent);
@@ -284,7 +284,7 @@ export function StickyMobileBar() {
         <IconMessage className="h-5 w-5" />
         <span className="text-[11px] font-medium">Text</span>
       </a>
-      <Link href="/#quote" className={hot}>
+      <Link href={quoteHref(slug)} className={hot}>
         <IconTag className="h-5 w-5" />
         <span className="text-[11px] font-semibold">{quoteLabel}</span>
       </Link>

@@ -114,7 +114,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             {a.intro ? <p className="mt-4 text-lg leading-relaxed text-slate-700">{a.intro}</p> : null}
             {assembly && <p className="mt-4 font-bold text-blue-800">Furniture assembly from $59 · Flat-rate quote before work</p>}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="/#quote" className="rounded-lg bg-cta px-5 py-3.5 text-center font-semibold text-slate-950 hover:bg-cta-hover">Request a Quote</Link>
+              <Link href={assembly ? "/#quote-assembly" : "/#quote"} className="rounded-lg bg-cta px-5 py-3.5 text-center font-semibold text-slate-950 hover:bg-cta-hover">Request a Quote</Link>
               <a href={business.smsHref} className="rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-center font-semibold text-slate-800 hover:bg-slate-100">Text Photos</a>
             </div>
             <p className="mt-4 text-sm text-slate-600">Call <a href={business.phoneHref} className="font-semibold text-blue-800 underline">{business.phoneDisplay}</a> to confirm availability.</p>

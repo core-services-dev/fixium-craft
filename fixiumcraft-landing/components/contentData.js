@@ -480,7 +480,7 @@ export const discounts = [
 ];
 
 export const discountMicrocopy =
-  "🏷️ Eligible discounts will be automatically applied to your final flat-rate quote. Only one 10% discount applies per job.";
+  "Only one 10% discount applies per job.";
 
 // Heading/subheading for the homepage "3 service pillars" section (see
 // ServicePillars() in LandingPage.jsx). The pillar cards themselves come
@@ -686,7 +686,7 @@ export const process = {
     },
     {
       step: 2,
-      title: "Get an Instant Quote",
+      title: "Get Your Price",
       description:
         "We text back a firm price based on what you send — no in-home estimate required for most jobs.",
     },
@@ -725,20 +725,50 @@ export const formService = {
     `New quote request from ${customerName || "website visitor"} — ${business.name}`,
 };
 
+const QUOTE_CHIP_LABELS = {
+  assembly: "Furniture assembly",
+  handyman: "Home repairs",
+  mounting: "TV & wall mounting",
+  locksmith: "Locks",
+};
+
+// Which quote-form service each /services/<slug> page is about, so its quote
+// buttons open the form with that service already picked. The service travels
+// in the hash (/#quote-assembly), never in a query string, so no duplicate
+// URLs are created for search engines.
+const QUOTE_SERVICE_BY_SLUG = {
+  "furniture-assembly": "assembly",
+  "ikea-assembly": "assembly",
+  "ikea-pax-assembly": "assembly",
+  "office-furniture-assembly": "assembly",
+  "outdoor-furniture-assembly": "assembly",
+  "handyman-repairs": "handyman",
+  "drywall-repair": "handyman",
+  "door-repair": "doors",
+  "property-maintenance": "property",
+  "tv-mounting": "mounting",
+  locksmith: "locksmith",
+};
+
+export function quoteHref(slug) {
+  const id = QUOTE_SERVICE_BY_SLUG[slug];
+  return id ? `/#quote-${id}` : "/#quote";
+}
+
 export const quoteForm = {
-  heading: "Get Your Instant Quote",
-  subheading: "Four quick fields and you're done — most customers hear back within the hour.",
-  // Everything below the 4 core fields + photo lives in a collapsed
-  // "optional" panel to keep first-glance friction low.
-  moreDetailsLabel: "Add more details (optional)",
-  moreDetailsHint: "Job description, best time, how to reach you, discounts",
+  heading: "Get Your Flat-Rate Quote",
+  subheading: "Tell us what you need. We send back a price, usually within the hour.",
+  discountLine: "10% off for first-time customers, seniors, military and first responders. Pick yours under More options.",
+  // Rarely needed extras live in a collapsed panel. The job description and
+  // the photo stay visible: they are what the price is based on.
+  moreDetailsLabel: "More options",
+  moreDetailsHint: "Best time, call or WhatsApp reply, address, discount",
   fields: {
     name: { label: "Full Name", placeholder: "Jane Smith", required: true },
     phone: {
       label: "Phone Number",
       placeholder: "(412) 555-0100",
       required: true,
-      helpText: "🔒 We strictly send your exact quote via text — zero sales calls or spam.",
     },
     // 5-digit US ZIP only -- just enough to confirm the job is inside our
     // service area and route it to the closest tech, without asking for a
@@ -753,18 +783,17 @@ export const quoteForm = {
     // Optional — never blocks submission; only included in the lead alert
     // (Telegram + email) when filled in.
     streetAddress: {
-      label: "Street Address (Optional)",
+      label: "Street address",
       placeholder: "e.g. 5800 Forbes Ave",
       required: false,
-      helpText: "(Optional - helps us provide a precise quote for your neighborhood)",
     },
     // Multi-select — a job is often more than one service at once (e.g. a
     // TV mount plus a couple of shelves), so this holds an array of
     // selected values rather than a single string. `errorMessage` shows
     // under the pill group when the form is submitted with none selected.
     services: {
-      label: "Service Type",
-      helpText: "Select all that apply.",
+      label: "What do you need?",
+      helpText: "Pick one or more.",
       required: true,
       errorMessage: "Please select at least one service.",
       // Built from `services` (defined above) rather than a second,
@@ -774,39 +803,46 @@ export const quoteForm = {
       options: [
         ...services.map((s) => ({
           value: s.id,
+          // `label` goes into the lead alert; `shortLabel` is what the chip shows.
           label: s.quoteLabel || s.title,
+          shortLabel: QUOTE_CHIP_LABELS[s.id],
           price: s.quotePrice || s.startingPrice,
-          emoji: s.emoji,
         })),
-        { value: "doors", label: "Door & Hardware Repair", price: "From $49", emoji: "🚪" },
-        { value: "property", label: "Rental / Property Maintenance", price: "One quote per unit", emoji: "🏘️" },
-        { value: "other", label: "Custom / Other Project", price: "Have a unique project? Let us know", emoji: "💬" },
-      ],
+        { value: "doors", label: "Door & Hardware Repair", shortLabel: "Door repair", price: "From $49" },
+        { value: "property", label: "Rental / Property Maintenance", shortLabel: "Rental property", price: "One quote per unit" },
+        { value: "other", label: "Custom / Other Project", shortLabel: "Something else" },
+        // Locks go last: they are not what this form is mainly for.
+      ].sort((a, b) => Number(a.value === "locksmith") - Number(b.value === "locksmith")),
     },
     preferredTime: {
-      label: "Best day or time (Optional)",
+      label: "Best day or time",
       placeholder: "e.g. Saturday morning, or after 5 PM",
     },
     // Renamed from the old "Anything else we should know?" framing --
     // this is now the form's explicit "Job Description" field.
     notes: {
-      label: "Job Description",
-      placeholder: "e.g. 2 dressers and a bed frame, boxes are already in the bedroom...",
-      helpText: "Tell us what you need done — the more detail, the more accurate your quote.",
+      label: "Describe the job",
+      placeholder: "e.g. 2 dressers and a bed frame, boxes are in the bedroom",
+      // Example shown when exactly one service is picked.
+      placeholders: {
+        assembly: "e.g. 2 dressers and a bed frame, or a product link",
+        handyman: "e.g. loose cabinet door, dripping faucet, small wall hole",
+        mounting: "e.g. 65-inch TV on drywall, mount already bought",
+        locksmith: "e.g. replace a deadbolt with a smart lock",
+        doors: "e.g. bedroom door sticks and will not latch",
+        property: "e.g. 2-bedroom unit between tenants, list of 6 repairs",
+      },
     },
     // Deliberately called out as the single highest-leverage field for lead
     // quality — a photo turns a rough estimate into an accurate flat-rate
     // quote, so both the label and the surrounding UI (see QuoteForm() in
     // LandingPage.jsx) treat this as "recommended," not just "optional."
     photo: {
-      label: "Upload a Photo",
-      cta: "Attach a photo for a quick flat-rate quote",
-      hint: "Tap to take a photo or choose one from your phone",
-      helpText: "Optional, but photos get the fastest and most accurate quote.",
+      cta: "Add a photo",
+      hint: "Optional. Helps us price it right the first time.",
     },
     preferredContactMethod: {
-      label: "Preferred Contact Method",
-      helpText: "How should we send your quote?",
+      label: "Send my quote by",
       options: [
         { value: "call", label: "Call", emoji: "📞" },
         { value: "text", label: "Text", emoji: "💬" },
@@ -824,14 +860,13 @@ export const quoteForm = {
       microcopy: discountMicrocopy,
     },
   },
-  submitLabel: "Get My Guaranteed Quote →",
+  submitLabel: "Get My Quote",
   // Small trust line directly under the submit button.
-  trustLine: "🔒 No spam. Your flat-rate price is confirmed before any work starts.",
+  trustLine: "No spam. You approve the price before any work starts.",
   successMessage:
-    "Thanks! We've got your request and will text you a quote shortly.",
+    "Thanks! We've got your request.",
   errorMessage:
     "Something went wrong sending your request. Please call or WhatsApp us instead — we don't want to miss you.",
-  disclaimer: "We only use your details to reply to your request.",
   // Optional SMS opt-in, unchecked by default. Link targets: /privacy and /terms#sms-messaging.
   smsConsentText:
     "By providing your mobile phone number and checking this box, you agree to receive SMS messages from Fixium Craft regarding appointment reminders, estimates, project updates, and customer support. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Consent is not a condition of purchase.",

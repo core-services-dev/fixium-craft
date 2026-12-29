@@ -152,14 +152,6 @@ function IconCheck(props) {
   );
 }
 
-function IconX(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M18 6 6 18M6 6l12 12" />
-    </svg>
-  );
-}
-
 function IconChevronDown(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -564,9 +556,6 @@ function Process() {
 /*  Quote request form                                                        */
 /* -------------------------------------------------------------------------- */
 
-// How long the success confirmation stays up before auto-resetting, in ms.
-const SUCCESS_AUTO_DISMISS_MS = 6000;
-
 const EMPTY_FORM_DATA = {
   name: "",
   phone: "",
@@ -590,20 +579,6 @@ const DISCOUNT_FORM_KEYS = [
   { id: "militaryFirstResponder", formKey: "discountMilitaryFirstResponder" },
   { id: "senior", formKey: "discountSenior" },
 ];
-
-function StepHeading({ n, title, hint }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-blue-800 text-sm font-bold text-white">
-        {n}
-      </span>
-      <div>
-        <p className="text-base font-bold leading-tight text-slate-900">{title}</p>
-        {hint && <p className="text-xs text-slate-600">{hint}</p>}
-      </div>
-    </div>
-  );
-}
 
 // Phone photos are often 3-8 MB, but the quote API drops anything over 4 MB
 // (and serverless request bodies are capped at about 4.5 MB). So large
@@ -644,7 +619,7 @@ function QuoteForm() {
   // Separate from `status` — this flags the one client-side validation rule
   // (at least one service picked) without borrowing the server-error UI.
   const [servicesTouched, setServicesTouched] = useState(false);
-  const autoDismissTimer = useRef(null);
+  const [phoneError, setPhoneError] = useState("");
   const statusRef = useRef(status);
   statusRef.current = status;
 
@@ -672,20 +647,33 @@ function QuoteForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Fully resets the form back to a blank, ready-for-a-new-request state.
-  // Used by both the modal's Close (X) button and the auto-dismiss timer
-  // below, so either path leaves things in the same clean state.
-  function resetForm() {
-    if (autoDismissTimer.current) {
-      clearTimeout(autoDismissTimer.current);
-      autoDismissTimer.current = null;
+  // Service pages link to /#quote-<service>: pre-pick that service on arrival.
+  useEffect(() => {
+    function pickFromHash() {
+      const value = window.location.hash.replace("#quote-", "");
+      if (!quoteForm.fields.services.options.some((o) => o.value === value)) return;
+      setFormData((prev) => (prev.services.length ? prev : { ...prev, services: [value] }));
     }
+    pickFromHash();
+    window.addEventListener("hashchange", pickFromHash);
+    return () => window.removeEventListener("hashchange", pickFromHash);
+  }, []);
+
+  // The confirmation is much shorter than the form, so without this the
+  // visitor ends up far below it and never sees that the request went through.
+  useEffect(() => {
+    if (status === "success") document.getElementById("quote")?.scrollIntoView({ block: "start" });
+  }, [status]);
+
+  // Fully resets the form back to a blank, ready-for-a-new-request state.
+  function resetForm() {
     setFormData(EMPTY_FORM_DATA);
     setPhotoName("");
     setPhotoFile(null);
     setPhotoError("");
     setStatus("idle");
     setServicesTouched(false);
+    setPhoneError("");
   }
 
   // Toggles one service value in/out of the selected array — pill buttons
@@ -700,27 +688,10 @@ function QuoteForm() {
     }));
   }
 
-  // After a successful submission, auto-reset a few seconds later so a
-  // returning visitor (or the same customer requesting a second job) sees
-  // a fresh form rather than a stale success message. Cleared on unmount
-  // or if status changes again before it fires (e.g. the user closes it
-  // manually via resetForm, which already clears the timer itself).
-  useEffect(() => {
-    if (status === "success") {
-      autoDismissTimer.current = setTimeout(resetForm, SUCCESS_AUTO_DISMISS_MS);
-    }
-    return () => {
-      if (autoDismissTimer.current) {
-        clearTimeout(autoDismissTimer.current);
-        autoDismissTimer.current = null;
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status]);
-
   function handleChange(e) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === "phone") setPhoneError("");
   }
 
   // Shared by the file picker and drag-and-drop: validates, shrinks large
@@ -769,6 +740,17 @@ function QuoteForm() {
     // of), so it's checked by hand before the request goes out.
     if (formData.services.length === 0) {
       setServicesTouched(true);
+      // The chips can be off-screen by now: bring the visitor back to them.
+      const chip = document.querySelector("[data-service]");
+      if (chip) {
+        chip.focus({ preventScroll: true });
+        chip.scrollIntoView({ block: "center" });
+      }
+      return;
+    }
+    if (formData.phone.replace(/\D/g, "").length < 10) {
+      setPhoneError("Please enter a 10-digit phone number.");
+      document.getElementById("phone")?.focus();
       return;
     }
     setStatus("submitting");
@@ -844,48 +826,48 @@ function QuoteForm() {
     }
   }
 
+  const fields = quoteForm.fields;
+  const picked = fields.services.options.filter((o) => formData.services.includes(o.value));
+  const contactLabel = fields.preferredContactMethod.options.find(
+    (o) => o.value === formData.preferredContactMethod
+  )?.label;
+
   if (status === "success") {
     return (
       <section id="quote" className="scroll-mt-16 bg-slate-100 px-4 py-16 md:py-24">
-        <div className="surface-card relative mx-auto max-w-md p-8 text-center">
-          <button
-            type="button"
-            onClick={resetForm}
-            aria-label="Close"
-            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-600"
-          >
-            <IconX className="h-4 w-4" />
-          </button>
+        <div role="status" className="surface-card mx-auto max-w-md p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
             <IconCheck className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-lg font-semibold text-slate-900">
-            {quoteForm.successMessage}
-          </h3>
+          <h2 className="mt-4 text-xl font-bold text-slate-900">{quoteForm.successMessage}</h2>
+          <p className="mt-2 text-slate-600">
+            We&apos;ll {contactLabel === "WhatsApp" ? "WhatsApp" : contactLabel?.toLowerCase()} you at{" "}
+            <span className="font-semibold text-slate-900">{formData.phone}</span>. Need it sooner?
+          </p>
+          <a href={business.phoneHref} className={`mt-5 block px-4 py-3.5 text-base ${BTN_PRIMARY}`}>
+            Call {business.phoneDisplay}
+          </a>
+          <button type="button" onClick={resetForm} className="mt-3 px-4 py-3 text-sm font-semibold text-blue-800 underline underline-offset-2">
+            Send another request
+          </button>
         </div>
       </section>
     );
   }
 
-  return (
-    <section id="quote" className="scroll-mt-16 bg-slate-100 px-4 py-16 md:py-24">
-      <div className="mx-auto max-w-md">
-        <div className="text-center text-slate-900">
-          <h2 className="text-balance text-2xl font-bold sm:text-3xl">
-            {quoteForm.heading}
-          </h2>
-          <p className="mt-3 text-slate-600">{quoteForm.subheading}</p>
-        </div>
+  const labelClass = "text-sm font-semibold text-slate-800";
+  const optional = <span className="font-normal text-slate-600"> (optional)</span>;
 
-        {/* Military / senior / first responder discount banner — same
-            badge shown in the Pricing & Guarantee section, repeated here
-            so it's visible right where someone is about to submit a
-            request, not just further up the page. */}
-        <div className="mt-6 flex justify-center">
-          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-emerald-600/30 bg-trust px-4 py-2 text-center text-xs font-bold text-emerald-950 sm:px-5 sm:text-sm">
-            <span aria-hidden="true">{discountOffer.icon}</span>
-            <span>{discountOffer.label}</span>
-          </div>
+  return (
+    <section id="quote" className="relative scroll-mt-16 bg-slate-100 px-4 py-12 md:py-20">
+      {/* Landing spots for /#quote-<service> links (see quoteHref). */}
+      {fields.services.options.map((opt) => (
+        <span key={opt.value} id={`quote-${opt.value}`} aria-hidden="true" className="absolute left-0 top-0 scroll-mt-16" />
+      ))}
+      <div className="mx-auto max-w-lg">
+        <div className="text-center text-slate-900">
+          <h2 className="text-balance text-2xl font-bold sm:text-3xl">{quoteForm.heading}</h2>
+          <p className="mt-2 text-slate-600">{quoteForm.subheading}</p>
         </div>
 
         <form
@@ -896,19 +878,14 @@ function QuoteForm() {
             startedRef.current = true;
             trackEvent("quote_form_start", { page: window.location.pathname });
           }}
-          className="mt-8 space-y-4"
+          className="surface-card mt-6 space-y-5 p-5 sm:p-7"
         >
-          {/* Step 1 — what do you need? Multi-select chips (same
-              toggleService logic as before). */}
-          <fieldset className="surface-card p-5 sm:p-6">
-            <legend className="sr-only">{quoteForm.fields.services.label}</legend>
-            <StepHeading n={1} title={quoteForm.fields.services.label} hint="Pick one or more" />
-            <div
-              className="mt-4 grid gap-2.5 sm:grid-cols-2"
-              role="group"
-              aria-label={quoteForm.fields.services.label}
-            >
-              {quoteForm.fields.services.options.map((opt) => {
+          <fieldset>
+            <legend className={labelClass}>
+              {fields.services.label} <span className="font-normal text-slate-600">{fields.services.helpText}</span>
+            </legend>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {fields.services.options.map((opt) => {
                 const selected = formData.services.includes(opt.value);
                 return (
                   <button
@@ -917,42 +894,49 @@ function QuoteForm() {
                     data-service={opt.value}
                     aria-pressed={selected}
                     onClick={() => toggleService(opt.value)}
-                    className={`relative flex min-h-[4.5rem] w-full flex-col items-start justify-center rounded-2xl border-2 py-2 pl-3 pr-3 text-left sm:min-h-[6.25rem] text-[13px] font-semibold leading-snug transition sm:py-2.5 sm:pl-4 sm:pr-5 sm:text-sm ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3.5 text-sm font-semibold transition ${
                       selected
                         ? "border-blue-800 bg-blue-800 text-white"
                         : "border-slate-300 bg-white text-slate-700 hover:border-blue-700 hover:bg-blue-50"
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1.5">
-                      {selected && <Check className="h-4 w-4 flex-shrink-0" aria-hidden="true" />}
-                      {opt.label}
-                    </span>
-                    {opt.price && (
-                      <span className={`text-xs font-medium ${selected ? "text-blue-100" : "text-slate-600"}`}>
-                        {opt.price}
-                      </span>
-                    )}
-                    {opt.note && (
-                      <span
-                        className={`mt-1 text-[11px] font-normal leading-snug ${selected ? "text-blue-100" : "text-slate-600"}`}
-                      >
-                        {opt.note}
-                      </span>
-                    )}
+                    {selected && <Check className="h-4 w-4 flex-shrink-0" aria-hidden="true" />}
+                    {opt.shortLabel || opt.label}
                   </button>
                 );
               })}
             </div>
-            {servicesTouched && formData.services.length === 0 && (
-              <p role="alert" className="mt-3 text-sm font-medium text-rose-700">
-                {quoteForm.fields.services.errorMessage}
+            {servicesTouched && picked.length === 0 && (
+              <p role="alert" className="mt-2 text-sm font-medium text-rose-700">{fields.services.errorMessage}</p>
+            )}
+            {picked.some((o) => o.price) && (
+              <p className="mt-2.5 text-sm text-slate-600">
+                {picked.filter((o) => o.price).map((o) => `${o.shortLabel}: ${o.price.replace("From", "from")}`).join(" · ")}
               </p>
             )}
           </fieldset>
 
-          {/* Step 2 — photo dropzone (biggest lever on quote accuracy). */}
-          <div className="surface-card p-5 sm:p-6">
-            <StepHeading n={2} title="Add a photo" hint="Optional, but gets you the fastest quote" />
+          <div>
+            <label htmlFor="notes" className={labelClass}>{fields.notes.label}{optional}</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows={2}
+              maxLength={1000}
+              value={formData.notes}
+              onChange={handleChange}
+              placeholder={(picked.length === 1 && fields.notes.placeholders[picked[0].value]) || fields.notes.placeholder}
+              className={INPUT_BASE}
+            />
+            <input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoChange}
+              aria-describedby={photoError ? "photo-error" : undefined}
+              className="peer sr-only"
+            />
             <label
               htmlFor="photo"
               onDragOver={(e) => {
@@ -961,257 +945,165 @@ function QuoteForm() {
               }}
               onDragLeave={() => setDragging(false)}
               onDrop={handlePhotoDrop}
-              className={`mt-4 flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition focus-ring-within ${
+              className={`mt-2 flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed px-4 py-2 transition peer-focus-visible:ring-2 peer-focus-visible:ring-blue-700 ${
                 dragging || photoName
                   ? "border-blue-700 bg-blue-50"
                   : "border-slate-300 bg-slate-50 hover:border-blue-700 hover:bg-blue-50"
               }`}
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-blue-800 shadow-sm ring-1 ring-slate-200">
-                {photoName ? (
-                  <Check className="h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <CloudUpload className="h-6 w-6" aria-hidden="true" />
-                )}
-              </span>
-              <span className="mt-3 break-all text-base font-semibold text-slate-900">
-                {photoName || quoteForm.fields.photo.cta}
-              </span>
-              <span className="mt-1 text-sm text-slate-600">
-                {photoName ? "Tap to change photo" : quoteForm.fields.photo.hint}
+              {photoName ? (
+                <Check className="h-5 w-5 flex-shrink-0 text-blue-800" aria-hidden="true" />
+              ) : (
+                <CloudUpload className="h-5 w-5 flex-shrink-0 text-blue-800" aria-hidden="true" />
+              )}
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-slate-900">
+                  {photoBusy ? "Preparing photo..." : photoName || fields.photo.cta}
+                </span>
+                <span className="block text-xs text-slate-600">{photoName ? "Tap to change photo" : fields.photo.hint}</span>
               </span>
             </label>
-            <input
-              id="photo"
-              name="photo"
-              type="file"
-              accept="image/*"
-              onChange={handlePhotoChange}
-              aria-describedby={photoError ? "photo-error" : undefined}
-              className="sr-only"
-            />
-            <p className="mt-2 text-center text-xs text-slate-600">
-              {quoteForm.fields.photo.helpText}
-            </p>
             {photoError && (
-              <p id="photo-error" role="alert" className="mt-2 text-center text-sm font-medium text-rose-700">
-                {photoError}
-              </p>
+              <p id="photo-error" role="alert" className="mt-2 text-sm font-medium text-rose-700">{photoError}</p>
             )}
           </div>
 
-          {/* Step 3 — contact details. */}
-          <div className="surface-card p-5 sm:p-6">
-            <StepHeading n={3} title="Where should we reach you?" />
-            <div className="mt-4 space-y-4">
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="name" className={labelClass}>{fields.name.label}</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required={fields.name.required}
+                maxLength={100}
+                value={formData.name}
+                onChange={handleChange}
+                className={INPUT_BASE}
+              />
+            </div>
+            <div className="grid grid-cols-[1fr_6.5rem] gap-3">
               <div>
-                <label htmlFor="name" className="text-sm font-semibold text-slate-800">
-                  {quoteForm.fields.name.label}
-                </label>
+                <label htmlFor="phone" className={labelClass}>{fields.phone.label}</label>
                 <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required={quoteForm.fields.name.required}
-                  value={formData.name}
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  required={fields.phone.required}
+                  maxLength={30}
+                  value={formData.phone}
                   onChange={handleChange}
-                  placeholder={quoteForm.fields.name.placeholder}
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
                   className={INPUT_BASE}
                 />
               </div>
-              <div className="grid gap-4 sm:grid-cols-[1fr_9rem]">
-                <div>
-                  <label htmlFor="phone" className="text-sm font-semibold text-slate-800">
-                    {quoteForm.fields.phone.label}
-                  </label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    required={quoteForm.fields.phone.required}
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder={quoteForm.fields.phone.placeholder}
-                    className={INPUT_BASE}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="zip" className="text-sm font-semibold text-slate-800">
-                    {quoteForm.fields.zip.label}
-                  </label>
-                  <input
-                    id="zip"
-                    name="zip"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    pattern="[0-9]{5}"
-                    maxLength={5}
-                    required={quoteForm.fields.zip.required}
-                    value={formData.zip}
-                    onChange={handleChange}
-                    placeholder={quoteForm.fields.zip.placeholder}
-                    className={INPUT_BASE}
-                  />
-                </div>
-              </div>
-              {quoteForm.fields.phone.helpText && (
-                <p className="text-xs text-slate-600">{quoteForm.fields.phone.helpText}</p>
-              )}
               <div>
-                <label htmlFor="streetAddress" className="text-sm font-semibold text-slate-800">
-                  {quoteForm.fields.streetAddress.label}
-                </label>
+                <label htmlFor="zip" className={labelClass}>{fields.zip.label}</label>
+                <input
+                  id="zip"
+                  name="zip"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  pattern="[0-9]{5}"
+                  title="5-digit ZIP code"
+                  maxLength={5}
+                  required={fields.zip.required}
+                  value={formData.zip}
+                  onChange={handleChange}
+                  className={INPUT_BASE}
+                />
+              </div>
+            </div>
+            {phoneError && (
+              <p id="phone-error" role="alert" className="text-sm font-medium text-rose-700">{phoneError}</p>
+            )}
+          </div>
+
+          <details className="group rounded-xl border border-slate-200">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
+              <span>
+                {quoteForm.moreDetailsLabel}
+                <span className="block text-xs font-normal text-slate-600">{quoteForm.moreDetailsHint}</span>
+              </span>
+              <IconChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="space-y-4 border-t border-slate-200 px-4 py-4">
+              <fieldset>
+                <legend className={labelClass}>{fields.preferredContactMethod.label}</legend>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {fields.preferredContactMethod.options.map((opt) => {
+                    const selected = formData.preferredContactMethod === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setFormData((prev) => ({ ...prev, preferredContactMethod: opt.value }))}
+                        className={`min-h-11 rounded-xl border-2 text-sm font-semibold transition ${
+                          selected
+                            ? "border-blue-800 bg-blue-50 text-blue-800"
+                            : "border-slate-300 bg-white text-slate-700 hover:border-blue-700"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+              <div>
+                <label htmlFor="preferredTime" className={labelClass}>{fields.preferredTime.label}</label>
+                <input
+                  id="preferredTime"
+                  name="preferredTime"
+                  type="text"
+                  maxLength={100}
+                  value={formData.preferredTime}
+                  onChange={handleChange}
+                  placeholder={fields.preferredTime.placeholder}
+                  className={INPUT_BASE}
+                />
+              </div>
+              <div>
+                <label htmlFor="streetAddress" className={labelClass}>{fields.streetAddress.label}</label>
                 <input
                   id="streetAddress"
                   name="streetAddress"
                   type="text"
                   autoComplete="street-address"
+                  maxLength={150}
                   value={formData.streetAddress}
                   onChange={handleChange}
-                  placeholder={quoteForm.fields.streetAddress.placeholder}
                   className={INPUT_BASE}
                 />
-                <p className="mt-1.5 text-xs text-slate-600">
-                  {quoteForm.fields.streetAddress.helpText}
-                </p>
               </div>
-            </div>
-          </div>
-
-          {/* Everything else is optional and tucked away to keep the form short. */}
-          <details className="surface-card group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
-              <span>
-                {quoteForm.moreDetailsLabel}
-                <span className="mt-0.5 block text-xs font-normal text-slate-600">
-                  {quoteForm.moreDetailsHint}
-                </span>
-              </span>
-              <IconChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="space-y-5 border-t border-slate-100 px-4 py-4">
-          <div>
-            <label htmlFor="notes" className="text-sm font-medium text-slate-700">
-              {quoteForm.fields.notes.label}
-            </label>
-            <textarea
-              id="notes"
-              name="notes"
-              rows={3}
-              value={formData.notes}
-              onChange={handleChange}
-              placeholder={quoteForm.fields.notes.placeholder}
-              className={`${INPUT_BASE} resize-none`}
-            />
-            {quoteForm.fields.notes.helpText && (
-              <p className="mt-1 text-xs text-slate-600">
-                {quoteForm.fields.notes.helpText}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="preferredTime" className="text-sm font-medium text-slate-700">
-              {quoteForm.fields.preferredTime.label}
-            </label>
-            <input
-              id="preferredTime"
-              name="preferredTime"
-              type="text"
-              maxLength={100}
-              value={formData.preferredTime}
-              onChange={handleChange}
-              placeholder={quoteForm.fields.preferredTime.placeholder}
-              className={INPUT_BASE}
-            />
-          </div>
-
-          {/* Preferred Contact Method — a simple 3-way pill group, same
-              toggle pattern as the service pills above but single-select. */}
-          <fieldset>
-            <legend className="text-sm font-medium text-slate-700">
-              {quoteForm.fields.preferredContactMethod.label}
-            </legend>
-            {quoteForm.fields.preferredContactMethod.helpText && (
-              <p className="mt-0.5 text-xs text-slate-600">
-                {quoteForm.fields.preferredContactMethod.helpText}
-              </p>
-            )}
-            <div className="mt-3 grid grid-cols-3 gap-2.5" role="group" aria-label={quoteForm.fields.preferredContactMethod.label}>
-              {quoteForm.fields.preferredContactMethod.options.map((opt) => {
-                const selected = formData.preferredContactMethod === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() =>
-                      setFormData((prev) => ({ ...prev, preferredContactMethod: opt.value }))
-                    }
-                    className={`flex flex-col items-center gap-1 rounded-xl border-2 py-3 text-sm font-semibold transition ${
-                      selected
-                        ? "border-blue-700 bg-blue-50 text-blue-800"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/40"
-                    }`}
-                  >
-                    {opt.emoji && <span aria-hidden="true" className="text-lg leading-none">{opt.emoji}</span>}
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          {/* 3 individual, self-reported opt-in discount checkboxes — no ID
-              or proof asked for here, same as everything else in this
-              form; we just take the customer's word for it. Only one 10%
-              discount applies per job even if more than one is checked
-              (see the microcopy rendered below the checkboxes). */}
-          <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-slate-700">
-              {quoteForm.fields.discounts.label}
-            </legend>
-            {DISCOUNT_FORM_KEYS.map(({ id, formKey }) => {
-              const option = quoteForm.fields.discounts.options.find((o) => o.id === id);
-              if (!option) return null;
-              return (
-                <label
-                  key={id}
-                  htmlFor={`discount-${id}`}
-                  className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-100"
-                >
-                  <input
-                    id={`discount-${id}`}
-                    name={`discount-${id}`}
-                    type="checkbox"
-                    checked={formData[formKey]}
-                    onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, [formKey]: e.target.checked }))
-                    }
-                    className="mt-0.5 h-4 w-4 flex-shrink-0 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500"
-                  />
-                  <span className="font-medium">{option.label}</span>
-                </label>
-              );
-            })}
-            {quoteForm.fields.discounts.microcopy && (
-              <p className="pt-0.5 text-xs font-medium text-emerald-800">
-                {quoteForm.fields.discounts.microcopy}
-              </p>
-            )}
-          </fieldset>
+              <fieldset>
+                <legend className={labelClass}>{fields.discounts.label}</legend>
+                {DISCOUNT_FORM_KEYS.map(({ id, formKey }) => {
+                  const option = fields.discounts.options.find((o) => o.id === id);
+                  if (!option) return null;
+                  return (
+                    <label key={id} htmlFor={`discount-${id}`} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+                      <input
+                        id={`discount-${id}`}
+                        name={`discount-${id}`}
+                        type="checkbox"
+                        checked={formData[formKey]}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, [formKey]: e.target.checked }))}
+                        className="h-4 w-4 flex-shrink-0 rounded border-slate-400"
+                      />
+                      {option.label}
+                    </label>
+                  );
+                })}
+                <p className="text-xs text-slate-600">{fields.discounts.microcopy}</p>
+              </fieldset>
             </div>
           </details>
-
-          {status === "error" && (
-            <p role="alert" className="rounded-lg bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
-              {quoteForm.errorMessage}{" "}
-              <a href={business.phoneHref} className="font-semibold underline">{business.phoneDisplay}</a>
-            </p>
-          )}
 
           <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600">
             <input
@@ -1228,16 +1120,23 @@ function QuoteForm() {
             </span>
           </label>
 
+          {status === "error" && (
+            <p role="alert" className="rounded-lg bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+              {quoteForm.errorMessage}{" "}
+              <a href={business.phoneHref} className="font-semibold underline">{business.phoneDisplay}</a>
+            </p>
+          )}
+
           <div>
             <button
               type="submit"
               disabled={status === "submitting" || photoBusy}
-              className={`w-full px-4 py-4 text-base shadow-lg shadow-orange-600/30 disabled:cursor-not-allowed disabled:opacity-60 ${BTN_PRIMARY}`}
+              className={`w-full px-4 py-4 text-base disabled:cursor-not-allowed disabled:opacity-60 ${BTN_PRIMARY}`}
             >
               {status === "submitting" ? "Sending..." : quoteForm.submitLabel}
             </button>
-            <p className="mt-3 text-center text-sm font-medium text-slate-700">{quoteForm.trustLine}</p>
-            <p className="mt-2 text-center text-xs text-slate-600">{quoteForm.disclaimer}</p>
+            <p className="mt-3 text-center text-sm text-slate-700">{quoteForm.trustLine}</p>
+            <p className="mt-1 text-center text-xs text-slate-600">{quoteForm.discountLine}</p>
           </div>
         </form>
       </div>
