@@ -9,7 +9,7 @@ import TrustStrip from "./TrustStrip";
 import PriceEstimator from "./PriceEstimator";
 import RelatedGuides from "./RelatedGuides";
 import AreaLinks from "./AreaLinks";
-import { areaServedSchema, business, seo, servicePillars } from "./contentData";
+import { areaServedSchema, business, quoteHref, seo, servicePillars } from "./contentData";
 
 // ServicePillarPage.tsx
 //
@@ -162,7 +162,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link href="/#quote" className={`${BTN_PRIMARY} sm:px-8`}>
+            <Link href={quoteHref(page.slug)} className={`${BTN_PRIMARY} sm:px-8`}>
               Get an Instant Quote
             </Link>
             <a href={business.smsHref} className={BTN_OUTLINE_LIGHT}>
@@ -210,7 +210,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
                     </p>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tier.note}</p>
                     <Link
-                      href="/#quote"
+                      href={quoteHref(page.slug)}
                       className="mt-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-center text-sm font-semibold text-blue-800 transition hover:bg-blue-100"
                     >
                       Get this quote
@@ -387,7 +387,7 @@ export default function ServicePillarPage({ slug }: { slug: string }) {
             quote.
           </p>
           <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <Link href="/#quote" className={BTN_PRIMARY}>
+            <Link href={quoteHref(page.slug)} className={BTN_PRIMARY}>
               Get an Instant Quote
             </Link>
             <a href={business.smsHref} className={BTN_OUTLINE_LIGHT}>
