@@ -1,11 +1,11 @@
 ---
 title: "How to Anchor a Dresser or Bookcase to a Wall (Anti-Tip Guide)"
-metaTitle: "Anchor a Dresser or Bookcase to a Wall"
-description: "Anti-tip anchoring for dressers and bookcases: find the studs, pick the right straps or brackets, drill pilot holes and secure furniture to the wall safely."
+metaTitle: "How to Anchor a Bookshelf, Bookcase or Dresser to a Wall"
+description: "Learn how to secure a bookshelf, bookcase or dresser to a wall with appropriate anti-tip hardware. Need assembly or anchoring help in Pittsburgh, PA?"
 summary: "A step-by-step guide to anchoring a dresser, bookcase or tall cabinet to the wall: safety first, finding studs, choosing hardware, installing the anchor and testing it."
 category: furniture-assembly
 date: 2026-11-03
-updated: 2026-11-03
+updated: 2026-12-30
 totalTime: PT45M
 ctaTitle: "Want it anchored properly the first time?"
 ctaText: "Furniture assembly in Pittsburgh from $59. Tell us what you are building and we will assemble it and anchor it to the wall."
@@ -13,7 +13,7 @@ ctaText: "Furniture assembly in Pittsburgh from $59. Tell us what you are buildi
 
 Tall furniture can tip. A loaded dresser with the drawers pulled open, or a bookcase that a child climbs, can come forward much more easily than most people expect. The fix is cheap and takes under an hour: fasten the furniture to the wall so it cannot fall forward.
 
-This guide shows how to anchor a dresser, bookcase or tall cabinet to a standard drywall wall. Read the safety section first, then follow the steps in order. If your wall is plaster, brick or tile, or the furniture is very heavy, see the section near the end on when to ask for help.
+This guide explains how to anchor a bookshelf, bookcase, dresser or tall cabinet to a wall. The correct anti-tip attachment depends on the furniture manufacturer’s instructions, the wall material and the approved hardware. Read the safety section first. If your wall is plaster, brick or tile, or the furniture is very heavy, see the section near the end on when to ask for help.
 
 ## Safety first
 
@@ -125,7 +125,9 @@ A single dresser or bookcase on a plain drywall wall is a manageable job for mos
 
 Fixium Craft handles [furniture assembly in Pittsburgh](/services/furniture-assembly) for apartments and houses, including IKEA and other flat-pack pieces, and can anchor the finished piece to the wall as part of the job. Furniture assembly starts from $59, and we can quote from a photo of your furniture and the wall.
 
-If you are building a new piece and want the assembly and anchoring done in one visit, a quick message with a photo is the easiest way to check the job.
+If you are building a new piece and want the assembly and necessary anchoring done in one visit, send the furniture model or product link, a photo of the intended wall, and your Pittsburgh-area ZIP code. Let us know if you rent or if the owner has restrictions on wall attachments so we can confirm the scope before booking.
+
+For BILLY bookcases, MALM dressers and other IKEA products, see our [IKEA furniture assembly service in Pittsburgh](/services/ikea-assembly). For other home repairs or scheduled maintenance tasks, [browse our Pittsburgh home services](/services).
 
 ## Frequently asked questions
 
