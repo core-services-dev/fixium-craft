@@ -59,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Neighborhood pages: listed only once marked ready in areasData.ts.
     ...AREAS.filter((a) => a.ready).map((a) => ({
       url: `${base}/areas/${a.slug}`,
-      lastModified: a.service === "furniture-assembly" ? SERVICES_UPDATED : now,
+      lastModified: a.updated ? new Date(a.updated) : SERVICES_UPDATED,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
