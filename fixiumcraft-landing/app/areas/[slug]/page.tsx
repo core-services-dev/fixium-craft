@@ -127,7 +127,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
               <div className="relative aspect-[4/3]">
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
               </div>
-              <figcaption className="px-4 py-3 text-sm text-slate-600">Example of our work: {photo.label}. <Link href="/services/furniture-assembly#gallery" className="font-semibold text-blue-800 underline">More projects</Link></figcaption>
+              <figcaption className="px-4 py-3 text-sm text-slate-600">Example of our work: {photo.label}. <Link href={`/services/${pillar?.slug ?? "furniture-assembly"}#gallery`} className="font-semibold text-blue-800 underline">More projects</Link></figcaption>
             </figure>
           )}
         </header>

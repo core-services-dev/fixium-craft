@@ -333,7 +333,7 @@ export const AREAS: Area[] = [
     description: "Narrow rowhouse or open loft in Lawrenceville? Sofas, wall storage and room dividers measured first, then built in place. Flat-rate quotes from $59.",
     h1: "Furniture Assembly in Lawrenceville, Pittsburgh",
     intro: "A narrow brick rowhouse and a new open-plan loft need opposite things from furniture. One is short on width, the other is short on walls. Tell us which one you live in and we'll plan the build around it.",
-    photo: { src: "/images/work/furniture-desk.jpg", alt: "Desk with six drawers and open shelves after assembly", label: "Desk with built-in storage" },
+    photo: { src: "/images/work/furniture-fireplace-mantel-after.jpg", alt: "Assembled white electric fireplace mantel with twisted columns under a wall-mounted TV", label: "Electric fireplace mantel" },
     sections: [
       {
         heading: "In a rowhouse: measure the width",
@@ -473,6 +473,7 @@ export const AREAS: Area[] = [
     description: "Original wood doors in a Mt. Lebanon home that rub, sag or won't latch? We repair them and keep the old hardware where we can. Quotes from $49.",
     h1: "Door Repair in Mt. Lebanon, PA",
     intro: "Many Mt. Lebanon houses were built before 1945, and plenty still have their first set of interior doors. Solid wood, good hinges, eighty years of paint. They are usually worth fixing.",
+    photo: { src: "/images/work/repair-cabinet-after.jpg", alt: "Under-sink cabinet with a repaired, sealed white floor", label: "Under-sink cabinet repair" },
     sections: [
       {
         heading: "What goes wrong with an old door",
