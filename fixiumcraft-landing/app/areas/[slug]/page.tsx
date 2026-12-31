@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { business, seo, servicePillars } from "@/components/contentData";
+import { business, quoteHref, seo, servicePillars } from "@/components/contentData";
 import { socialMetadata } from "@/lib/seo";
-import { AREAS } from "@/components/areasData";
+import { AREAS, areaPlace } from "@/components/areasData";
 import { SiteHeader, SiteFooterMini } from "@/components/SiteChrome";
 import { StickyMobileBar } from "@/components/SiteNav";
 
@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = AREAS.find((x) => x.slug === slug);
   if (!a) return {};
-  const title = a.metaTitle ?? `Handyman, Furniture Assembly & Locksmith in ${a.name}, Pittsburgh | Fixium Craft`;
+  const title = a.metaTitle ?? `Handyman, Furniture Assembly & Locksmith in ${areaPlace(a)} | Fixium Craft`;
   const description =
     a.description ??
-    `Flat-rate handyman (from $49), furniture assembly (from $59) and scheduled locksmith (from $79) in ${a.name}, Pittsburgh.`;
+    `Flat-rate handyman (from $49), furniture assembly (from $59) and scheduled locksmith (from $79) in ${areaPlace(a)}.`;
   return { title, description, alternates: { canonical: `/areas/${a.slug}` }, robots: a.ready ? undefined : { index: false, follow: true }, ...socialMetadata({ title, description, path: `/areas/${a.slug}` }) };
 }
 
@@ -34,7 +34,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <main id="main-content" className="min-h-screen bg-slate-50 pb-16 lg:pb-0">
         <SiteHeader />
         <div className="mx-auto max-w-4xl px-4 py-12">
-          <h1 className="text-3xl font-extrabold text-slate-900">Home Services in {a.name}, Pittsburgh</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900">Home Services in {areaPlace(a)}</h1>
           <ul className="mt-6 space-y-2 text-slate-700">{a.localFacts.map((f) => <li key={f}>{f}</li>)}</ul>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {servicePillars.map((p) => (
@@ -53,19 +53,22 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const base = seo.canonicalUrl.replace(/\/$/, "");
   const pillar = servicePillars.find((p) => p.slug === a.service);
   const url = `${base}/areas/${a.slug}`;
-  const nearby = AREAS.filter((item) => item.ready && item.service === a.service && item.slug !== a.slug);
+  const nearby = AREAS.filter((item) => item.ready && item.slug !== a.slug);
   const assembly = a.service === "furniture-assembly";
-  const photo = a.photo ?? { src: "/images/work/furniture-desk.jpg", alt: "Assembled desk with drawers and shelves", label: "Desk and storage assembly" };
+  const photo = a.photo;
+  const minPrice = Number(pillar?.startingPrice.match(/\d+/)?.[0]);
+  const serviceName = (pillar?.navLabel ?? "a visit").toLowerCase().replace("ikea", "IKEA");
   const jsonLd: object[] = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: a.h1 ?? `Home services in ${a.name}, Pittsburgh`,
+      name: a.h1 ?? `Home services in ${areaPlace(a)}`,
       serviceType: pillar?.title ?? "Furniture assembly",
       provider: { "@id": `${base}/#business` },
-      areaServed: { "@type": "Place", name: `${a.name}, Pittsburgh, PA` },
+      areaServed: { "@type": "Place", name: areaPlace(a) },
       url,
-      ...(assembly ? { image: `${base}${photo.src}`, offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: 59, priceCurrency: "USD" }, url } } : {}),
+      ...(photo ? { image: `${base}${photo.src}` } : {}),
+      ...(minPrice ? { offers: { "@type": "Offer", priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice, priceCurrency: "USD" }, url } } : {}),
     },
     {
       "@context": "https://schema.org",
@@ -108,18 +111,18 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           {pillar && <><Link href={`/services/${pillar.slug}`} className="hover:underline">{pillar.navLabel}</Link><span aria-hidden="true">/</span></>}
           <span aria-current="page">{a.name}</span>
         </nav>
-        <header className={assembly ? "grid items-center gap-7 md:grid-cols-2" : ""}>
+        <header className={photo ? "grid items-center gap-7 md:grid-cols-2" : ""}>
           <div>
-            <h1 className="text-balance text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{a.h1 ?? `Home Services in ${a.name}, Pittsburgh`}</h1>
+            <h1 className="text-balance text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{a.h1 ?? `Home Services in ${areaPlace(a)}`}</h1>
             {a.intro ? <p className="mt-4 text-lg leading-relaxed text-slate-700">{a.intro}</p> : null}
-            {assembly && <p className="mt-4 font-bold text-blue-800">Furniture assembly from $59 · Flat-rate quote before work</p>}
+            {pillar && <p className="mt-4 font-bold text-blue-800">{assembly ? "Furniture assembly" : pillar.navLabel} {pillar.startingPrice.toLowerCase()} · Flat-rate quote before work</p>}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href={assembly ? "/#quote-assembly" : "/#quote"} className="rounded-lg bg-cta px-5 py-3.5 text-center font-semibold text-slate-950 hover:bg-cta-hover">Request a Quote</Link>
+              <Link href={pillar ? quoteHref(pillar.slug) : "/#quote"} className="rounded-lg bg-cta px-5 py-3.5 text-center font-semibold text-slate-950 hover:bg-cta-hover">Request a Quote</Link>
               <a href={business.smsHref} className="rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-center font-semibold text-slate-800 hover:bg-slate-100">Text Photos</a>
             </div>
             <p className="mt-4 text-sm text-slate-600">Call <a href={business.phoneHref} className="font-semibold text-blue-800 underline">{business.phoneDisplay}</a> to confirm availability.</p>
           </div>
-          {assembly && (
+          {photo && (
             <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="relative aspect-[4/3]">
                 <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
@@ -164,20 +167,20 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             <p className="mt-2 text-slate-700">See <Link href="/services/ikea-assembly" className="font-semibold text-blue-800 underline">IKEA furniture</Link>, <Link href="/services/ikea-pax-assembly" className="font-semibold text-blue-800 underline">PAX wardrobes</Link>, <Link href="/services/office-furniture-assembly" className="font-semibold text-blue-800 underline">office furniture</Link> or <Link href="/services/outdoor-furniture-assembly" className="font-semibold text-blue-800 underline">outdoor furniture and grills</Link>.</p>
           </section>
         )}
-        {assembly && nearby.length > 0 && (
+        {nearby.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-xl font-bold text-slate-900">Furniture assembly in nearby Pittsburgh neighborhoods</h2>
+            <h2 className="text-xl font-bold text-slate-900">Other areas we serve</h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {nearby.map((area) => <li key={area.slug}><Link href={`/areas/${area.slug}`} className="block rounded-lg border border-slate-200 bg-white p-3 font-semibold text-blue-800 hover:underline">Furniture assembly in {area.name}</Link></li>)}
+              {nearby.map((area) => <li key={area.slug}><Link href={`/areas/${area.slug}`} className="block rounded-lg border border-slate-200 bg-white p-3 font-semibold text-blue-800 hover:underline">{area.h1 ?? area.name}</Link></li>)}
             </ul>
           </section>
         )}
         <section className="mt-12 rounded-2xl bg-slate-900 p-6 text-white sm:p-8">
-          <h2 className="text-2xl font-bold">Book {pillar ? pillar.navLabel.toLowerCase() : "a visit"} in {a.name}</h2>
+          <h2 className="text-2xl font-bold">Book {serviceName} in {a.name}</h2>
           <p className="mt-3 text-slate-200">
             {pillar ? (
               <>
-                See the full <Link href={`/services/${pillar.slug}`} className="font-semibold underline underline-offset-2">{pillar.navLabel.toLowerCase()} service</Link> for prices and details, or{" "}
+                See the full <Link href={`/services/${pillar.slug}`} className="font-semibold underline underline-offset-2">{serviceName} service</Link> for prices and details, or{" "}
               </>
             ) : null}
             <Link href="/#quote" className="font-semibold underline underline-offset-2">request a quote</Link> with a photo of what you need. We confirm the price and the time before we come.

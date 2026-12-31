@@ -2,16 +2,19 @@
 // (and out of the "Areas we serve" links on service pages) until it is reviewed. To publish a page,
 // set `ready: true`. Only publish a page that has real, specific local detail: never copy one
 // area's text to another. Each page has its own subject (family houses, move-in week, student rentals,
-// steps and stairs, old houses): keep new pages on a subject no other page covers.
+// steps and stairs, old houses, rowhouses and lofts, new-build houses, IKEA store pickup, old doors,
+// office buildings, backyards): keep new pages on a subject no other page covers.
 export type AreaSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
 export type Area = {
   slug: string; name: string; ready: boolean;
+  place?: string;                 // full place name for areas outside the city, e.g. "Wexford, PA"
+  updated?: string;               // date the page copy last changed (sitemap lastmod)
   service?: string;               // servicePillars slug this page is about, e.g. "furniture-assembly"
   metaTitle?: string; description?: string; h1?: string;
   intro?: string;                 // opening paragraph under the H1
   sections?: AreaSection[];       // body of the page, in order
   faqs?: { question: string; answer: string }[];
-  photo?: { src: string; alt: string; label: string }; // one real job photo, different on every page
+  photo?: { src: string; alt: string; label: string }; // a real job photo; replace with one from the area when available
   guide?: { slug: string; label: string }; // one related guide linked from the closing CTA
   localFacts: string[];          // fallback bullets for pages without `sections`
   jobs: { title: string; photo?: string; alt?: string }[]; // real completed jobs in this neighborhood
@@ -320,8 +323,277 @@ export const AREAS: Area[] = [
     "localFacts": [],
     "jobs": []
   },
+  {
+    slug: "lawrenceville-furniture-assembly",
+    name: "Lawrenceville",
+    ready: true,
+    updated: "2026-12-30",
+    service: "furniture-assembly",
+    metaTitle: "Furniture Assembly in Lawrenceville, Pittsburgh | Fixium Craft",
+    description: "Narrow rowhouse or open loft in Lawrenceville? Sofas, wall storage and room dividers measured first, then built in place. Flat-rate quotes from $59.",
+    h1: "Furniture Assembly in Lawrenceville, Pittsburgh",
+    intro: "A narrow brick rowhouse and a new open-plan loft need opposite things from furniture. One is short on width, the other is short on walls. Tell us which one you live in and we'll plan the build around it.",
+    photo: { src: "/images/work/furniture-desk.jpg", alt: "Desk with six drawers and open shelves after assembly", label: "Desk with built-in storage" },
+    sections: [
+      {
+        heading: "In a rowhouse: measure the width",
+        paragraphs: [
+          "Older rowhouses here often have a tight front hall and one main room from front to back. A sofa that looks modest online can block the path to the kitchen. Before you order, mark its outline on the floor with tape and walk around it.",
+          "Tall and shallow usually works better than low and deep. A narrow wardrobe or a wall of shelves leaves you room to pass.",
+        ],
+      },
+      {
+        heading: "In a loft or new apartment: make the rooms yourself",
+        bullets: [
+          "Open shelving used as a divider between the bed and the living area",
+          "Murphy beds and sofa beds: send the model first, because many have to be fixed to the structure",
+          "Kitchen islands and bar stools",
+          "Freestanding closets where the bedroom has none",
+        ],
+      },
+      {
+        heading: "Check the wall before you buy wall storage",
+        paragraphs: [
+          "Exposed brick, concrete and metal studs are all possible in converted and newer buildings, and each one needs its own fasteners. Send a close photo of the wall. In a rental, ask the building in writing what you may drill into.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Can a tall shelf stand in the middle of the room as a divider?", answer: "Only if the manufacturer allows it. Many shelves must be fastened to a wall or ceiling. Send us the model and we'll check the manual before you rely on it." },
+      { question: "Can you attach furniture to exposed brick?", answer: "Sometimes. It depends on the condition of the brick and the weight of the piece. Old brick can crumble, so we look at a photo first and tell you if a freestanding piece is safer." },
+      { question: "My sofa won't go through the front door. Can you help?", answer: "If it was made to come apart, we can take off the legs, arms or back and put it together inside. If the frame is one piece, we'll say so. We don't cut furniture frames." },
+    ],
+    guide: { slug: "how-to-hang-heavy-shelves-and-find-studs", label: "How to find studs and hang heavy shelves" },
+    localFacts: [],
+    jobs: [],
+  },
+  {
+    slug: "cranberry-township-furniture-assembly",
+    name: "Cranberry Township",
+    place: "Cranberry Township, PA",
+    ready: true,
+    updated: "2026-12-30",
+    service: "furniture-assembly",
+    metaTitle: "Furniture Assembly in Cranberry Township, PA | Fixium Craft",
+    description: "New house in Cranberry Township and a garage full of boxes? We sort the deliveries and build the furniture in stages, priority rooms first. From $59.",
+    h1: "Furniture Assembly in Cranberry Township, PA",
+    intro: "You closed on the house, and now the deliveries come from four stores over three weeks. We help new homeowners in Cranberry Township turn a garage full of boxes into rooms, without waiting for the last package.",
+    photo: { src: "/images/work/furniture-trampoline.jpg", alt: "Backyard trampoline with its safety net, fully assembled", label: "Backyard trampoline" },
+    sections: [
+      {
+        heading: "Use the garage as a sorting area",
+        paragraphs: [
+          "Ask the drivers to leave everything in one dry bay of the garage. Write the room on each box and photograph the labels. If a set ships in several boxes, keep them together: box 2 of 3 is the one that usually arrives late.",
+        ],
+      },
+      {
+        heading: "Two or three visits instead of one long day",
+        bullets: [
+          "First visit: beds and the kitchen table, so the house works",
+          "Second visit: home office, living room and media furniture",
+          "Last visit: basement, guest room and whatever was on back order",
+        ],
+      },
+      {
+        heading: "Finished basements and bonus rooms",
+        paragraphs: [
+          "Game tables, home gym equipment and sectionals are heavy, and they are hard to move once they are built. Decide where each one stands before we start, and check the ceiling height for anything you stand on or lift over your head.",
+        ],
+      },
+      {
+        heading: "Still under builder warranty?",
+        paragraphs: [
+          "Read what your warranty says about holes in the walls before we anchor tall furniture. It also helps to keep a note of where wires and pipes run, if the builder gave you photos of the open walls.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Do you travel to Cranberry Township from Pittsburgh?", answer: "Yes, it is part of our service area. Send your ZIP code and the item list, and we'll confirm the date and the full price before you book." },
+      { question: "Can I book before everything has arrived?", answer: "Yes. Book for the pieces you have, and send tracking dates for the rest. We'd rather plan a second visit than start a set with a box missing." },
+      { question: "A panel arrived damaged. Should I cancel?", answer: "Not always. Photograph it and contact the store the same day. Often we can build the other pieces and come back to that one when the replacement part arrives." },
+    ],
+    guide: { slug: "how-to-anchor-a-dresser-or-bookcase-to-a-wall", label: "How to anchor tall furniture safely" },
+    localFacts: [],
+    jobs: [],
+  },
+  {
+    slug: "robinson-township-ikea-assembly",
+    name: "Robinson Township",
+    place: "Robinson Township, PA",
+    ready: true,
+    updated: "2026-12-30",
+    service: "ikea-assembly",
+    metaTitle: "IKEA Assembly in Robinson Township, PA | Fixium Craft",
+    description: "Bringing IKEA boxes home in Robinson Township? What to check at pickup, how to load the car, and independent assembly at your home. Quotes from $59.",
+    h1: "IKEA Assembly in Robinson Township, PA",
+    intro: "The Pittsburgh-area IKEA store is right here in Robinson Township, so many people drive their furniture home themselves. We take over from there and build it in the room where it belongs.",
+    photo: { src: "/images/work/furniture-dresser.jpg", alt: "White dresser with six drawers, assembled and in place", label: "Six-drawer dresser" },
+    sections: [
+      {
+        heading: "Before you leave the parking lot",
+        bullets: [
+          "Match the article number on every box to your receipt",
+          "Count the boxes: one bed or wardrobe can be several packages",
+          "Check that slats, legs, drawer fronts and handles are there if they are sold separately",
+          "Look for crushed corners while it is still easy to exchange the box",
+        ],
+      },
+      {
+        heading: "Getting it home in one piece",
+        paragraphs: [
+          "Long boxes should lie flat with support along their full length. A panel that hangs out of the trunk can crack at the screw holes. If it does not fit with the doors closed, ask about delivery instead.",
+          "At home, leave the boxes flat and dry, and bring them into the room a few hours before we start if they were in a cold car.",
+        ],
+      },
+      {
+        heading: "Independent, and at your home",
+        paragraphs: [
+          "Fixium Craft is an independent business. We are not affiliated with IKEA, and we don't work inside the store. IKEA offers its own assembly option through Taskrabbit, so you can compare both before you decide.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Can you pick up my order from the IKEA store?", answer: "Our service is assembly. Please pick up the order or have it delivered, and book us for after the boxes are at your home." },
+      { question: "Can I book for the same day I shop?", answer: "Ask us before you go. If there is an open slot we'll hold a time that leaves you room to load, drive and unload." },
+      { question: "I started building and got stuck. Can you finish?", answer: "Yes. Stop where you are, keep all the hardware together and send photos of what is built. If a step has to be undone we'll include that in the quote." },
+    ],
+    guide: { slug: "ikea-pax-wardrobe-assembly-tips", label: "IKEA PAX wardrobe tips" },
+    localFacts: [],
+    jobs: [],
+  },
+  // Second wave: written and reviewed, but kept noindex until the first three are indexed.
+  {
+    slug: "mt-lebanon-door-repair",
+    name: "Mt. Lebanon",
+    place: "Mt. Lebanon, PA",
+    ready: false,
+    updated: "2026-12-30",
+    service: "door-repair",
+    metaTitle: "Door Repair in Mt. Lebanon, PA | Older Homes | Fixium Craft",
+    description: "Original wood doors in a Mt. Lebanon home that rub, sag or won't latch? We repair them and keep the old hardware where we can. Quotes from $49.",
+    h1: "Door Repair in Mt. Lebanon, PA",
+    intro: "Many Mt. Lebanon houses were built before 1945, and plenty still have their first set of interior doors. Solid wood, good hinges, eighty years of paint. They are usually worth fixing.",
+    sections: [
+      {
+        heading: "What goes wrong with an old door",
+        bullets: [
+          "Layers of paint make the edge too thick for the frame",
+          "The house settled, and the frame is no longer square",
+          "The screw holes at the top hinge wore out under a heavy door",
+          "The mortise latch is dry, painted over or has a tired spring",
+        ],
+      },
+      {
+        heading: "Keeping the original hardware",
+        paragraphs: [
+          "Glass knobs, brass plates and ball-tip hinges are hard to match, so we try to clean, tighten and reuse them first. If a part is finished, send a photo with a ruler next to it, and we'll tell you what size to look for.",
+        ],
+      },
+      {
+        heading: "Ask about lead paint first",
+        paragraphs: [
+          "Paint in a house built before 1978 may contain lead. Don't sand or plane an old painted door until you know. Tell us the age of the house and whether the paint was tested. If it contains lead, that part of the work belongs with a lead-safe certified contractor.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Should I replace old wood doors with new ones?", answer: "Not because they stick. New doors rarely fit old frames without extra carpentry. Replacement makes sense when the wood is split, rotten or badly warped." },
+      { question: "Can you fix a door without removing paint?", answer: "Often. Tightening a hinge, using longer screws or moving the strike plate does not touch the painted edge. We try those first." },
+      { question: "Do you repair exterior doors?", answer: "We handle small repairs such as hinges, sweeps and weatherstripping. For a new exterior door, or a change to the front of a house in the historic district, check the municipality's rules first." },
+    ],
+    localFacts: [],
+    jobs: [],
+  },
+  {
+    slug: "downtown-strip-district-office-furniture-assembly",
+    name: "Downtown & Strip District",
+    ready: false,
+    updated: "2026-12-30",
+    service: "office-furniture-assembly",
+    metaTitle: "Office Furniture Assembly Downtown Pittsburgh | Fixium Craft",
+    description: "Desks and meeting tables for Downtown and Strip District offices, planned around loading docks, freight elevators and your team. Quotes from $59.",
+    h1: "Office Furniture Assembly in Downtown Pittsburgh & the Strip District",
+    intro: "In a Downtown tower, the desk is the easy part. The dock, the freight elevator and the front desk decide how the day goes. We settle those with you before anyone carries a box.",
+    photo: { src: "/images/work/furniture-desk.jpg", alt: "Office-style desk with drawers and shelves, assembled", label: "Desk with drawers" },
+    sections: [
+      {
+        heading: "Questions for your building manager",
+        bullets: [
+          "Which entrance do contractors use, and who signs us in?",
+          "Does the freight elevator need a reservation?",
+          "Are there hours when drilling or carts are not allowed?",
+          "Do vendors have to submit paperwork before the visit? Send us the requirements before you book",
+        ],
+      },
+      {
+        heading: "Working around a team that is already there",
+        paragraphs: [
+          "We can build one zone at a time so people keep a place to sit. Number the desks on a simple floor plan, and tell us which ones have to be ready first.",
+        ],
+      },
+      {
+        heading: "Strip District studios and storefronts",
+        paragraphs: [
+          "Former warehouse spaces often have concrete floors that are not flat and long distances between outlets. We level each desk where it stands. Plan the power for sit-stand desks before you fix the layout, since we don't do electrical wiring.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Can you work before or after office hours?", answer: "Appointments run from 7 AM to 11 PM, if your building allows access. Confirm the elevator and entry times first." },
+      { question: "Where should the delivery go?", answer: "To the room where it will be built, if the carrier offers it. If it stops at the dock, tell us how many boxes there are and how far they have to travel." },
+      { question: "Can we start with a few desks and add more later?", answer: "Yes. Keep the product link and finish code, so the next batch matches." },
+    ],
+    localFacts: [],
+    jobs: [],
+  },
+  {
+    slug: "wexford-outdoor-furniture-assembly",
+    name: "Wexford",
+    place: "Wexford, PA",
+    ready: false,
+    updated: "2026-12-30",
+    service: "outdoor-furniture-assembly",
+    metaTitle: "Patio Furniture & Grill Assembly in Wexford, PA | Fixium Craft",
+    description: "Setting up a deck or backyard in Wexford? Patio sets, grills and trampolines placed with safe clearances and built on site. Quotes from $59.",
+    h1: "Patio Furniture & Grill Assembly in Wexford, PA",
+    intro: "A bigger yard gives you more choices, and more ways to put the grill in the wrong place. For homes in Wexford we plan the layout with you first, then build each piece where it will stay.",
+    photo: { src: "/images/work/furniture-grill.jpg", alt: "Stainless steel gas grill assembled on a wooden deck", label: "Gas grill on a deck" },
+    sections: [
+      {
+        heading: "Plan the deck before opening the boxes",
+        bullets: [
+          "Grill: follow the clearance in its manual, away from siding, railings and anything overhead",
+          "Dining table: leave enough space to pull out the chairs and walk behind them",
+          "Sectional: look at where the sun is at the hour you will use it",
+          "Deck box: keep the lid clear of the wall so it opens fully",
+        ],
+      },
+      {
+        heading: "Trampolines and a sloping lawn",
+        paragraphs: [
+          "Send a photo from the side, not from above, so we can see the slope. A trampoline needs level ground and open space around it, with no branches over the net. Some neighborhoods have HOA rules on backyard equipment, so check yours before you buy.",
+        ],
+      },
+      {
+        heading: "Book ahead of the first warm weekend",
+        paragraphs: [
+          "Order in late winter and store the boxes somewhere dry. When the weather turns, you'll be sitting outside while others wait for a delivery.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Will you connect the grill to the house gas line?", answer: "No. We build the grill and put it in place. A natural-gas connection needs a licensed plumber." },
+      { question: "Can you take the set apart for winter?", answer: "Yes, if the design allows it. We bag and label the hardware so it goes back together in spring." },
+      { question: "Can you move a grill or set we already have?", answer: "If it is part of the assembly visit, usually yes. Tell us the size and where it goes. Gas has to be disconnected first." },
+    ],
+    localFacts: [],
+    jobs: [],
+  },
   { slug: "south-side", name: "South Side", ready: false, localFacts: [], jobs: [] },
 ];
+
+/** Full place name: city neighborhoods get "Pittsburgh, PA"; suburbs carry their own `place`. */
+export const areaPlace = (a: Area) => a.place ?? `${a.name}, Pittsburgh, PA`;
 
 /** Published area pages for one service, for "Areas we serve" links. Empty until an area is ready. */
 export const readyAreasFor = (service: string) => AREAS.filter((a) => a.ready && a.service === service);

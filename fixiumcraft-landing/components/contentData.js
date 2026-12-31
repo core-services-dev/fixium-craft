@@ -96,8 +96,14 @@ export const neighborhoods = [
   "Moon Township",
 ];
 
+// Separate municipalities, not part of the City of Pittsburgh (schema below).
+const SUBURBS = new Set([
+  "Mt. Lebanon", "Cranberry Township", "Bethel Park", "Upper St. Clair", "Dormont",
+  "Carnegie", "Robinson Township", "Wexford", "Moon Township",
+]);
+
 // schema.org `areaServed` — plain place names ("Shadyside", not "Shadyside,
-// PA"), each tied back to Pittsburgh via containedInPlace. Shared by the
+// PA"), city neighborhoods tied to Pittsburgh and suburbs to Pennsylvania via containedInPlace. Shared by the
 // homepage LocalBusiness schema and every pillar page's Service schema so
 // the coverage area is stated identically everywhere.
 export function areaServedSchema() {
@@ -112,7 +118,9 @@ export function areaServedSchema() {
     ...neighborhoods.map((name) => ({
       "@type": "Place",
       name,
-      containedInPlace: { "@type": "City", name: city },
+      containedInPlace: SUBURBS.has(name)
+        ? { "@type": "State", name: "Pennsylvania" }
+        : { "@type": "City", name: city },
     })),
   ];
 }
