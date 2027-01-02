@@ -6,7 +6,7 @@ summary: "A step-by-step PAX assembly guide covering planning, frame building, s
 category: furniture-assembly
 service: ikea-assembly
 date: 2026-11-03
-updated: 2026-12-28
+updated: 2027-01-02
 totalTime: PT4H
 ctaTitle: "Rather not build the PAX yourself?"
 ctaText: "Furniture assembly in Pittsburgh from $59, flat-rate. Text us a photo of your PAX boxes and we'll quote the job."
@@ -120,6 +120,10 @@ Mark handle positions with masking tape and a measuring tape before drilling so 
 - **Hanging doors on an unlevel frame.** Level first, doors second.
 
 ## When it makes sense to hire a pro
+
+For a [Pittsburgh PAX wardrobe assembly estimate](/services/ikea-pax-assembly), send a screenshot of the IKEA planner layout with personal details cropped out. Include the number of frames, drawers and door type. A photo of the empty wall from floor to ceiling helps show baseboards, vents and sloped ceilings that the planner may miss.
+
+If the boxes are downstairs and the wardrobe goes upstairs, mention the narrowest turn on the stairs. For a rental, check the building’s wall-attachment rules before scheduling.
 
 Many people build a single PAX frame without trouble. A larger project is different: a run of several frames, floor-to-ceiling installs, mirror doors, sliding doors, or a wardrobe with lots of interior fittings can take most of a day, and mistakes show up clearly in a bedroom.
 
